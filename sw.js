@@ -1,5 +1,5 @@
 // 星の書斎 service worker：アプリと読んだデータを取っておき、圏外でも前に読んだ問題を解けるようにする
-const VER = 'v4';
+const VER = 'v5';
 const SHELL = `hoshi-shell-${VER}`;
 const DATA = 'hoshi-data';
 const FONTS = 'hoshi-fonts';
@@ -11,7 +11,7 @@ const SHELL_FILES = [
 ];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(SHELL).then((c) => c.addAll(SHELL_FILES)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(SHELL).then((c) => c.addAll(SHELL_FILES.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', (e) => {
   e.waitUntil((async () => {
