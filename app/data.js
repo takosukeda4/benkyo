@@ -105,7 +105,7 @@ export function warmImages() {
   let i = 0;
   const step = async () => {
     for (let k = 0; k < 6 && i < urls.length; k++, i++) { try { await fetch(urls[i]); } catch { return; } }
-    if (i < urls.length) (window.requestIdleCallback || setTimeout)(step, 200);
+    if (i < urls.length) { if (window.requestIdleCallback) requestIdleCallback(step, { timeout: 2000 }); else setTimeout(step, 200); }
     else try { localStorage.setItem('hoshi.local.warm', JSON.stringify(D.items.size)); } catch { /* */ }
   };
   setTimeout(step, 4000);
