@@ -9,6 +9,7 @@ import { renderB, bSummary } from './pmb.js';
 import { openMock, mockAvailable } from './mock.js';
 import { skySvg, catStats, totals } from './sky.js';
 import { canSpeak, speakParts, stop } from './speech.js';
+import { CREDIT, useRec, peekVoice, voiceFor, sayLines, warmVoice } from './voice.js';
 import { syncConf, syncReady, syncNow, createGist, initAutoSync } from './sync.js';
 
 // ---------- 今日の中身 ----------
@@ -98,13 +99,24 @@ function extra(cat = null) {
   startQuiz({ list, title: '練習', onDone: (r) => interlude(r) });
 }
 
+// 今日のメニューに入る問の声（つむぎの録音）を、空いた時間に取っておく
+function warmToday() {
+  try {
+    const d = today();
+    const m = menu(d);
+    const tiredN = st.settings.tiredQ || 3;
+    const ids = [...m.due, ...m.cands.slice(0, Math.max(m.nNew, tiredN))];
+    warmVoice([...new Set(ids)].map((id) => D.items.get(id)));
+  } catch { /* */ }
+}
+
 // ---------- おつかれモード ----------
 function tired() {
   const n = st.settings.tiredQ || D.plan.tired.minQ || 3;
   const close = sheet(`<h2 class="h3">${icon.moon} おつかれモード</h2>
     <p class="mist">${esc(D.plan.tired.text)}。どちらでも今日の 1 日に数えます。</p>
     <button class="btn primary big" data-t="q">${n} 問だけ解く</button>
-    ${canSpeak ? '<button class="btn big" data-t="listen">聞くだけ（読み上げ）</button>' : ''}`, {
+    ${canSpeak || useRec() ? '<button class="btn big" data-t="listen">聞くだけ（読み上げ）</button>' : ''}`, {
     onClick: (e, cl) => {
       const b = e.target.closest('[data-t]'); if (!b) return;
       cl();
@@ -132,6 +144,7 @@ async function listenMenu() {
   const cand = [...(p?.lessons || []), ...Object.entries(st.lessons).sort((a, b) => (a[1] < b[1] ? 1 : -1)).map(([k]) => k)];
   const lid = cand[0] || D.syllabus.lessons.find((l) => !st.lessons[l.id])?.id;
   const recent = Object.entries(st.items).filter(([id]) => D.items.get(id)?.exp?.key).sort((a, b) => (a[1].last - b[1].last) || (b[1].t - a[1].t)).slice(0, 12);
+  recent.forEach(([id]) => voiceFor(D.items.get(id))); // つむぎの声のデータを先に読んでおく
   const v = view(`<header class="phead"><h1>聞くだけ</h1><p class="mist">目を閉じて聞いても大丈夫です。速さは設定で変えられます。</p></header>
   ${lid ? `<button class="btn primary big" data-l="${lid}">${icon.speak}レッスン「${esc(D.lessonMeta[lid]?.title || lid)}」を聞く</button>` : ''}
   <button class="btn big" data-k="1" ${recent.length ? '' : 'disabled'}>${icon.speak}覚えることを聞く（${recent.length} 個）</button>
@@ -144,7 +157,15 @@ async function listenMenu() {
       if (b.classList.contains('on')) { stop(); b.classList.remove('on'); return; }
       b.classList.add('on');
       const lis = [...v.querySelectorAll('.keylist li')];
-      speakParts(recent.map(([id], i) => ({ text: `${D.items.get(id).exp.key}。${D.items.get(id).exp.one || ''}`, onStart: () => { lis.forEach((x, k) => x.classList.toggle('on', k === i)); } })), { onEnd: (full) => { b.classList.remove('on'); if (full) { const dd = (st.days[d] = st.days[d] || {}); dd.m = (dd.m || 0) + 1; dd.tired = 1; save(); tiredDone({ n: 0 }); } } });
+      // 声のデータがある問はつむぎの録音（覚えどころ → ひとこと）、無い問は端末の読み上げ
+      const lines = recent.flatMap(([id], i) => {
+        const it = D.items.get(id);
+        const onStart = () => { lis.forEach((x, k) => x.classList.toggle('on', k === i)); };
+        const vv = peekVoice(it);
+        if (vv?.key) return [{ text: vv.key, url: vv.url('k'), onStart }, ...(vv.one ? [{ text: vv.one, url: vv.url('o') }] : [])];
+        return [{ text: `${it.exp.key}。${it.exp.one || ''}`, onStart }];
+      });
+      sayLines(lines, { onEnd: (full) => { b.classList.remove('on'); if (full) { const dd = (st.days[d] = st.days[d] || {}); dd.m = (dd.m || 0) + 1; dd.tired = 1; save(); tiredDone({ n: 0 }); } } });
     }
   };
 }
@@ -306,6 +327,8 @@ function renderSettings() {
     <h2 class="h3">1 日の量</h2>
     <label class="field">新しい問題の数<select name="newQ">${[0, 5, 10, 15, 20, 25, 30, 40].map((n) => `<option value="${n}" ${Number(s.newQ) === n ? 'selected' : ''}>${n ? n + ' 問' : '計画どおり'}</option>`).join('')}</select></label>
     <label class="field">おつかれモードの問題数<select name="tiredQ">${[1, 2, 3, 5].map((n) => `<option value="${n}" ${Number(s.tiredQ) === n ? 'selected' : ''}>${n} 問</option>`).join('')}</select></label>
+    <label class="field">声<select name="voice"><option value="tsumugi" ${useRec() ? 'selected' : ''}>つむぎ（録音）</option><option value="device" ${useRec() ? '' : 'selected'}>この端末の読み上げ</option></select></label>
+    <p class="mist small">録音がまだ無い問題は、この端末の読み上げで読みます。</p>
     <label class="field"><span>読み上げの速さ　<b id="rateV">${Number(s.rate).toFixed(1)}</b> 倍</span><input type="range" name="rate" min="0.6" max="1.8" step="0.1" value="${esc(s.rate)}"></label>
     ${canSpeak ? '<button type="button" class="btn small ghost" data-act="try">試しに聞く</button>' : '<p class="mist small">この端末では読み上げが使えません。</p>'}
     <h2 class="h3">動画で見る</h2>
@@ -339,7 +362,7 @@ function renderSettings() {
     <div class="row gap wrap"><button class="btn" data-act="export">記録をファイルに書き出す</button><label class="btn ghost filebtn">ファイルから読み込む<input type="file" accept="application/json" data-act="import" hidden></label></div>
     ${storageOK ? '' : '<p class="err small">この端末では保存が使えません。閉じると記録が消えます。同期か書き出しを使ってください。</p>'}
   </section>
-  <p class="mist small center">出典：IPA 応用情報技術者試験 過去問題（各問題に記載）。データは content/ を読みます。</p>`, { tab: 'settings' });
+  <p class="mist small center">出典：IPA 応用情報技術者試験 過去問題（各問題に記載）。声：${esc(CREDIT)}。データは content/ を読みます。</p>`, { tab: 'settings' });
 
   const f = v.querySelector('#fset');
   f.addEventListener('change', (e) => {
@@ -354,6 +377,7 @@ function renderSettings() {
     if (t.name === 'examA' || t.name === 'examB') { if (t.value) setSetting(t.name, t.value); }
     else if (t.name === 'newQ' || t.name === 'tiredQ') setSetting(t.name, Number(t.value));
     else if (t.name === 'rate') setSetting('rate', Number(t.value));
+    else if (t.name === 'voice') { setSetting('voice', t.value === 'device' ? 'device' : 'tsumugi'); if (useRec()) warmToday(); }
     else if (t.name === 'vAuto') setSetting('vAuto', t.checked);
     toast('保存しました');
   });
@@ -423,13 +447,14 @@ async function boot() {
     view('<section class="card"><h1>読み込めませんでした</h1><p>電波のある所で一度開くと、そのあとは圏外でも使えます。</p><button class="btn primary" onclick="location.reload()">もう一度</button></section>');
     return;
   }
-  initStore({ examA: D.plan.examA, examB: D.plan.examB, newQ: 0, tiredQ: D.plan.tired.minQ || 3, rate: 1, vAuto: false, vSpeed: 1, choiceB: D.syllabus.defaultChoiceB });
+  initStore({ examA: D.plan.examA, examB: D.plan.examB, newQ: 0, tiredQ: D.plan.tired.minQ || 3, rate: 1, vAuto: false, vSpeed: 1, voice: 'tsumugi', choiceB: D.syllabus.defaultChoiceB });
   await loadItems();
   addEventListener('hashchange', route);
   // 同じ画面へのリンク（流れの途中から「今日の画面へ」など）でも描き直す
   document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#/"]'); if (a && a.getAttribute('href') === (location.hash || '#/today')) { e.preventDefault(); route(); } });
   route();
   warmImages();
+  warmToday();
   initAutoSync(() => { const h = location.hash; if (!h || h === '#/today' || h === '#/sky' || h === '#/log') route(); });
 }
 boot();

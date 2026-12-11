@@ -16,7 +16,7 @@ export function hasJaVoice() { if (canSpeak && !voice) pickVoice(); return !!voi
 // 文に分ける（。！？と改行）。「…。」の閉じかっこは前の文に付け、短すぎるかけらも前にまぜる
 export function sentences(t) {
   const out = [];
-  for (let s of String(t || '').split(/\n|\n|(?<=[。！？!?])/)) {
+  for (let s of String(t || '').split(/\x5Cn|\n|(?<=[。！？!?])/)) {
     s = s.trim();
     if (!s) continue;
     const close = /^[」』）)】〕]+/.exec(s);
@@ -41,14 +41,24 @@ function chunks(s) {
   return out;
 }
 
+// 録音の声は 1 つの <audio> を使い回す（iOS はタップの中で一度鳴らすと、あとも鳴らせる）
+let audioEl = null;
+export const sharedAudio = () => { if (!audioEl) { audioEl = new Audio(); audioEl.preload = 'auto'; } return audioEl; };
+
 let token = 0;
-export function stop() { token += 1; if (canSpeak) speechSynthesis.cancel(); }
+export const curToken = () => token;
+// 読み上げも録音も止める
+export function stop() {
+  token += 1;
+  if (canSpeak) speechSynthesis.cancel();
+  if (audioEl) { audioEl.onended = audioEl.onerror = null; try { audioEl.pause(); } catch { /* */ } }
+}
 
 // parts: [{text, onStart}] を順に読む。止めたら onEnd は呼ばない。読めない端末や、ひとつも読めなかったとき（許可が無いなど）は onEnd(false)
-// opts.rate で速さを変えられる（無ければ設定の速さ）
-export function speakParts(parts, { onEnd, rate } = {}) {
+// opts.rate で速さを変えられる（無ければ設定の速さ）。opts.keep は止めずに続ける（録音の合間に読むとき）
+export function speakParts(parts, { onEnd, rate, keep } = {}) {
   if (!canSpeak) { onEnd?.(false); return; }
-  stop();
+  if (!keep) stop();
   const my = token;
   const queue = [];
   parts.forEach((p, i) => sentences(p.text).flatMap(chunks).forEach((s, j) => queue.push({ s, first: j === 0, i, p })));

@@ -4,7 +4,8 @@ import { icon, zoomImage } from './ui.js';
 import { imgUrl, cropUrl, loadSvg } from './data.js';
 import { st, setSetting } from './store.js';
 import { esc, br, KANA } from './util.js';
-import { canSpeak, hasJaVoice, speakParts, stop, sentences } from './speech.js';
+import { canSpeak, hasJaVoice, speakParts, stop, sentences, sharedAudio } from './speech.js';
+import { getClip, preloadClips, unlockAudio } from './voice.js';
 
 const SPEEDS = [1, 1.25, 1.5];
 let muted = false; // 消音はこの起動のあいだだけ覚える
@@ -16,9 +17,10 @@ const plain = (s) => String(s || '').replace(/\\n|\n/g, ' ').trim();
 //   head    : 字幕の上に出す飾り（正解の印・ア〜エと ○× など。HTML）
 //   caption : 画面に大きく出す字幕（いつも出す）
 //   say     : 読み上げる文。いまは字幕と同じ（答え・選択肢・覚えどころは見出しの言葉を前に付ける）
-//   audio   : 録音した声の URL。いまは空。あとで VOICEVOX の音声を 1 かたまり 1 ファイルで入れられる
+//   audio   : 録音した声（mp3）の URL。声のデータ v（voice.js）があるときだけ入る
 // 声の順：audio があればそれ → 無い・読めないときは端末の読み上げ → それも無ければ時間で進む
-export function buildScript(it) {
+// v があるときは、字幕も声もその文（元気なお姉さんの話し言葉）にする。場面・head・図は同じ
+export function buildScript(it, v = null) {
   const e = it.exp;
   if (!e) return [];
   const onlyLabel = it.choices.every((c, i) => !String(c || '').trim() || String(c).trim() === KANA[i]);
@@ -26,33 +28,41 @@ export function buildScript(it) {
   const A = KANA[it.ans];
   const scenes = [];
 
-  const ans = [{ head: `<div class="v-ans"><span class="v-badge">正解</span><b class="v-kana">${A}</b></div>`, caption: ansText, say: `正解は、${A}。${ansText}` }];
-  if (e.one) ans.push({ head: `<p class="v-sub">正解 ${A}</p>`, caption: plain(e.one), say: plain(e.one) });
+  const ansHead = `<div class="v-ans"><span class="v-badge">正解</span><b class="v-kana">${A}</b></div>`;
+  const ans = v
+    ? [{ head: ansHead, caption: v.ans, say: v.ans, audio: v.url('a') }]
+    : [{ head: ansHead, caption: ansText, say: `正解は、${A}。${ansText}` }];
+  if (v ? v.one : e.one) ans.push({ head: `<p class="v-sub">正解 ${A}</p>`, caption: v ? v.one : plain(e.one), say: v ? v.one : plain(e.one), audio: v ? v.url('o') : undefined });
   scenes.push({ label: '答え', chunks: ans });
 
-  const body = sentences(e.body);
+  const body = v ? v.body.map((s, k) => ({ caption: s, say: s, audio: v.url('b' + k) })).filter((c) => c.caption) : sentences(e.body).map((s) => ({ caption: s, say: s }));
   if (body.length) {
     const fig = it.figCrop ? { src: cropUrl(it), alt: '問題の図' } : it.figOnly && it.fig ? { src: imgUrl(it), alt: '問題の画像' } : null;
-    scenes.push({ label: '解説', fig, chunks: body.map((s) => ({ caption: s, say: s })) });
+    scenes.push({ label: '解説', fig, chunks: body });
   }
 
-  if (Array.isArray(e.why) && e.why.some((w) => w)) {
+  const why = v && v.why.some((w) => w) ? v.why : Array.isArray(e.why) ? e.why : [];
+  if (why.some((w) => w)) {
     const chunks = [];
-    e.why.forEach((w, i) => {
-      if (!w) return;
+    why.forEach((w, i) => {
+      if (!w || i >= it.choices.length) return;
       const ok = i === it.ans;
-      const txt = plain(w).replace(/^(正しい|誤り|正解|不正解)[。．.、]\s*/, '');
+      const txt = v ? w : plain(w).replace(/^(正しい|誤り|正解|不正解)[。．.、]\s*/, '');
       const ch = onlyLabel ? '' : plain(it.choices[i]);
       chunks.push({
         head: `<div class="v-ch ${ok ? 'ok' : 'ng'}"><b class="v-kana">${KANA[i]}</b><span class="v-mark" aria-hidden="true">${ok ? '○' : '×'}</span><span class="v-judge">${ok ? '正しい' : '誤り'}</span></div>${ch ? `<p class="v-choice">${br(ch)}</p>` : ''}`,
         caption: txt,
-        say: `${KANA[i]}は、${ok ? '正しい' : '誤り'}。${txt}`,
+        say: v ? w : `${KANA[i]}は、${ok ? '正しい' : '誤り'}。${txt}`,
+        audio: v ? v.url('w' + i) : undefined,
       });
     });
     scenes.push({ label: '選択肢', chunks });
   }
 
-  if (e.key) scenes.push({ label: '覚えどころ', chunks: [{ head: `<p class="v-lbl">${icon.star}覚えどころ</p>`, caption: plain(e.key), say: `覚えどころ。${plain(e.key)}`, key: true }] });
+  const keyHead = `<p class="v-lbl">${icon.star}覚えどころ</p>`;
+  // 録音の文は「覚えどころ！」で始まるので、見出しと二重にならないよう字幕からは外す（声はそのまま）
+  if (v && v.key) scenes.push({ label: '覚えどころ', chunks: [{ head: keyHead, caption: v.key.replace(/^覚えどころ[！!。、:：\s]*/, '') || v.key, say: v.key, audio: v.url('k'), key: true }] });
+  else if (e.key) scenes.push({ label: '覚えどころ', chunks: [{ head: keyHead, caption: plain(e.key), say: `覚えどころ。${plain(e.key)}`, key: true }] });
   return scenes;
 }
 
@@ -67,14 +77,12 @@ export function buildLessonScript(L) {
   return scenes;
 }
 
-// 録音の声は 1 つの <audio> を使い回す（iOS はタップの中で一度鳴らすと、あとも鳴らせる）
-let audioEl = null;
-const getAudio = () => { if (!audioEl) { audioEl = new Audio(); audioEl.preload = 'auto'; } return audioEl; };
+// 録音の声は 1 つの <audio>（speech.js）を使い回し、mp3 は Blob の URL で鳴らす（voice.js）
 const badAudio = new Set(); // 読めなかった URL は、この起動のあいだ読み上げに回す
 
 // ---------- 再生 ----------
 // ユーザーのタップの中で呼ぶ（iOS は最初の声にタップが要る）
-export function openVideo(scenes, { title = '', onClose } = {}) {
+export function openVideo(scenes, { title = '', onClose, credit = '' } = {}) {
   scenes = scenes.filter((s) => s.chunks?.length);
   if (!scenes.length) return null;
   stop();
@@ -82,7 +90,7 @@ export function openVideo(scenes, { title = '', onClose } = {}) {
   scenes.forEach((s, si) => s.chunks.forEach((c, k) => flat.push({ ...c, si, k })));
   const starts = scenes.map((_, si) => flat.findIndex((x) => x.si === si));
   const back = document.activeElement;
-  const audio = getAudio();
+  const audio = sharedAudio();
 
   const o = document.createElement('div');
   o.className = 'vplayer';
@@ -148,7 +156,7 @@ export function openVideo(scenes, { title = '', onClose } = {}) {
     if (si >= 0) { const ch = chips[si], box = ch.parentElement; box.scrollLeft = Math.max(0, ch.offsetLeft - box.clientWidth / 2 + ch.clientWidth / 2); }
     if (done) {
       shownScene = -1;
-      inner.innerHTML = `<div class="vtext v-end"><p class="v-lbl">${icon.star}おわり</p><p class="v-big">解説はここまでです。</p><div class="vend-btns"><button class="btn" data-v="again">${icon.play}もう一度</button><button class="btn primary" data-v="close">解説にもどる</button></div></div>`;
+      inner.innerHTML = `<div class="vtext v-end"><p class="v-lbl">${icon.star}おわり</p><p class="v-big">解説はここまでです。</p><div class="vend-btns"><button class="btn" data-v="again">${icon.play}もう一度</button><button class="btn primary" data-v="close">解説にもどる</button></div>${credit && flat.some(hasAudio) ? `<p class="vcredit">声：${esc(credit)}</p>` : ''}</div>`;
       return;
     }
     const c = flat[i], sc = scenes[si];
@@ -187,17 +195,22 @@ export function openVideo(scenes, { title = '', onClose } = {}) {
     };
     if (hasAudio(c)) {
       mode = 'audio';
-      const fail = () => { if (my !== run) return; badAudio.add(c.audio); audio.onended = audio.onerror = null; bySpeech(); };
-      audio.onended = afterVoice;
-      audio.onerror = fail;
-      audio.muted = muted;
-      if (!audio.src.endsWith(c.audio)) audio.src = c.audio;
-      audio.currentTime = 0;
-      audio.playbackRate = speed();
-      const p = audio.play();
-      if (p?.catch) p.catch((err) => { if (err?.name !== 'AbortError') fail(); });
-      later(() => { if (my === run && audio.paused) fail(); }, 4000); // 読み込めないまま黙っているとき
-      later(nextChunk, Math.max(estMs(c) * 3, ((audio.duration || 0) * 1000) / speed()) + 6000);
+      // 取れない（圏外でしまっていない）ときはこの回だけ読み上げへ。鳴らせない mp3 は、この起動のあいだ読み上げへ
+      const fail = (bad) => { if (my !== run) return; if (bad) badAudio.add(c.audio); audio.onended = audio.onerror = null; bySpeech(); };
+      getClip(c.audio).then((src) => {
+        if (my !== run) return;
+        audio.onended = afterVoice;
+        audio.onerror = () => fail(true);
+        audio.muted = muted;
+        if (audio.src !== src) audio.src = src;
+        try { audio.currentTime = 0; } catch { /* */ }
+        audio.defaultPlaybackRate = speed();
+        audio.playbackRate = speed();
+        const p = audio.play();
+        if (p?.catch) p.catch((err) => { if (err?.name !== 'AbortError') fail(false); });
+        later(() => { if (my === run && audio.paused) fail(false); }, 4000); // 鳴らないまま黙っているとき
+        later(nextChunk, Math.max(estMs(c) * 3, ((audio.duration || 0) * 1000) / speed()) + 6000);
+      }, () => fail(false));
       paintCtl();
     } else bySpeech();
   }
@@ -251,7 +264,7 @@ export function openVideo(scenes, { title = '', onClose } = {}) {
     else if (a === 'speed') {
       const s = SPEEDS[(SPEEDS.indexOf(speed()) + 1) % SPEEDS.length];
       setSetting('vSpeed', s);
-      if (mode === 'audio') audio.playbackRate = s; else if (playing) { stop(); play(); }
+      if (mode === 'audio') { audio.defaultPlaybackRate = s; audio.playbackRate = s; } else if (playing) { stop(); play(); }
       paintCtl();
     } else if (a === 'mute') {
       muted = !muted;
@@ -265,9 +278,11 @@ export function openVideo(scenes, { title = '', onClose } = {}) {
   document.documentElement.classList.add('vopen');
   document.body.append(o);
   playBtn.focus({ preventScroll: true });
-  // 録音があるのに最初のかたまりに無いときは、タップの中で <audio> を一度鳴らしておく（iOS の許可）
-  const firstAudio = flat.find(hasAudio)?.audio;
-  if (firstAudio && !hasAudio(flat[0])) { audio.muted = true; audio.src = firstAudio; audio.play()?.then?.(() => audio.pause()).catch(() => {}); }
+  // 録音があるときは、タップの中で <audio> を一度鳴らしておき（iOS の許可）、mp3 を順に先読みする
+  if (flat.some(hasAudio)) {
+    unlockAudio();
+    preloadClips(flat.filter(hasAudio).map((c) => c.audio), () => !closed);
+  }
   go(0); // タップの中で最初のかたまりを鳴らし始める
   return { close };
 }

@@ -5,6 +5,7 @@ import { st, answer, markDay } from './store.js';
 import { esc, br, KANA, $ } from './util.js';
 import { canSpeak, speakParts, stop } from './speech.js';
 import { openVideo, buildScript, videoBtn } from './video.js';
+import { peekVoice, voiceFor, prepVoice, sayLines, useRec, unlockAudio } from './voice.js';
 
 let q = null;
 const TAG = { review: '復習', new: '新しい問題', retry: 'もう一度', practice: '練習' };
@@ -43,6 +44,7 @@ export const labelOnly = (it) => it.choices.every((c, i) => !String(c || '').tri
 function renderQ() {
   const cur = q.list[q.i];
   const it = D.items.get(cur.id);
+  prepVoice(it); // 声のデータを先に読んでおく
   const cat = D.catMap[it.cat];
   const pct = Math.round((q.i / q.list.length) * 100);
   const v = view(`
@@ -76,15 +78,32 @@ function renderQ() {
 }
 
 // 解説を動画モードで流す（タップの中で呼ぶ）。閉じたら文字の解説にもどる
+// 声のデータ（つむぎの録音）があればその文と mp3 で。まだ読んでいるときは少しだけ待つ
+let opening = 0;
 function playVideo(it) {
   $('#view .verdict .speak')?.classList.remove('on');
-  openVideo(buildScript(it), { title: `${it.exam === 'R00S' ? '見本 ' : ''}問${it.no}　解説`, onClose: () => $('#view .vbtn')?.focus({ preventScroll: true }) });
+  const open = (v) => openVideo(buildScript(it, v), { title: `${it.exam === 'R00S' ? '見本 ' : ''}問${it.no}　解説`, credit: v?.credit || '', onClose: () => $('#view .vbtn')?.focus({ preventScroll: true }) });
+  const v = peekVoice(it);
+  if (v !== undefined) { open(v); return; }
+  unlockAudio(); // タップの中で
+  const my = ++opening;
+  Promise.race([voiceFor(it), new Promise((r) => setTimeout(() => r(null), 2500))]).then((x) => { if (my === opening && q && q.list[q.i]?.id === it.id) open(x); });
 }
 
 function speakExp(it, btn) {
   if (btn.classList.contains('on')) { stop(); btn.classList.remove('on'); return; }
   btn.classList.add('on');
   const e = it.exp || {};
+  const v = it.exp ? peekVoice(it) : null;
+  if (v) {
+    // つむぎの録音：答え → ひとこと → 解説 → 覚えどころ（端末の読み上げと同じ並び）
+    const lines = [{ text: v.ans, url: v.url('a') }];
+    if (v.one) lines.push({ text: v.one, url: v.url('o') });
+    v.body.forEach((s, k) => { if (s) lines.push({ text: s, url: v.url('b' + k) }); });
+    if (v.key) lines.push({ text: v.key, url: v.url('k') });
+    sayLines(lines, { onEnd: () => btn.classList.remove('on') });
+    return;
+  }
   speakParts([{ text: `正解は${KANA[it.ans]}。${it.choices[it.ans] || ''}。` }, { text: e.one || (it.exp ? '' : '解説は準備中です。') }, { text: e.body }, { text: e.key ? `覚えること。${e.key}` : '' }], { onEnd: () => btn.classList.remove('on') });
 }
 
@@ -107,7 +126,7 @@ function choose(i) {
   }
   const fb = v.querySelector('.fb');
   fb.hidden = false;
-  fb.innerHTML = `<div class="verdict ${ok ? 'ok' : 'ng'}">${ok ? `${icon.star}<span>正解です</span>` : `<span>ちがいました。正解は <b>${KANA[it.ans]}</b></span>`}${canSpeak ? `<button class="iconbtn speak" data-act="speak" aria-label="解説を読み上げる">${icon.speak}</button>` : ''}</div>${it.exp ? videoBtn() : ''}${expHtml(it)}${!ok && cur.type !== 'retry' && !q.tired ? '<p class="note">この問題は最後にもう一度出ます。</p>' : ''}`;
+  fb.innerHTML = `<div class="verdict ${ok ? 'ok' : 'ng'}">${ok ? `${icon.star}<span>正解です</span>` : `<span>ちがいました。正解は <b>${KANA[it.ans]}</b></span>`}${canSpeak || (useRec() && peekVoice(it)) ? `<button class="iconbtn speak" data-act="speak" aria-label="解説を読み上げる">${icon.speak}</button>` : ''}</div>${it.exp ? videoBtn() : ''}${expHtml(it)}${!ok && cur.type !== 'retry' && !q.tired ? '<p class="note">この問題は最後にもう一度出ます。</p>' : ''}`;
   v.querySelector('.qnext').hidden = false;
   if (navigator.vibrate && !ok && navigator.userActivation?.hasBeenActive !== false) { try { navigator.vibrate(30); } catch { /* */ } }
   if (st.settings.vAuto && it.exp) { playVideo(it); return; }

@@ -1,12 +1,13 @@
 // 星の書斎 service worker：アプリと読んだデータを取っておき、圏外でも前に読んだ問題を解けるようにする
-const VER = 'v6';
+const VER = 'v7';
 const SHELL = `hoshi-shell-${VER}`;
 const DATA = 'hoshi-data';
 const FONTS = 'hoshi-fonts';
+const VOICE = 'hoshi-voice'; // 録音の声（mp3）。古い問の声はアプリ（app/voice.js）が消す
 const SHELL_FILES = [
   './', 'index.html', 'manifest.webmanifest',
   'app/style.css', 'app/main.js', 'app/util.js', 'app/store.js', 'app/data.js', 'app/ui.js', 'app/quiz.js',
-  'app/lesson.js', 'app/pmb.js', 'app/mock.js', 'app/sky.js', 'app/speech.js', 'app/video.js', 'app/sync.js',
+  'app/lesson.js', 'app/pmb.js', 'app/mock.js', 'app/sky.js', 'app/speech.js', 'app/video.js', 'app/voice.js', 'app/sync.js',
   'app/icons/icon.svg', 'app/icons/icon-192.png', 'app/icons/icon-512.png', 'app/icons/apple-touch-icon.png',
 ];
 
@@ -39,6 +40,18 @@ self.addEventListener('fetch', (e) => {
     return;
   }
   if (url.origin !== self.location.origin) return;
+
+  if (url.pathname.includes('/content/voice/') && url.pathname.endsWith('.mp3')) {
+    // 録音の声：しまってあればすぐ返し、裏で新しくする（録り直しに追いつくため）。アプリは fetch で丸ごと取るので Range は来ない
+    e.respondWith((async () => {
+      const c = await caches.open(VOICE);
+      const hit = await c.match(req, { ignoreSearch: true });
+      const net = fetch(req.url, { cache: 'no-cache' }).then((r) => { if (r.ok && r.status === 200) c.put(req.url, r.clone()); return r; }).catch(() => null);
+      if (hit) { e.waitUntil(net); return hit; }
+      return (await net) || Response.error();
+    })());
+    return;
+  }
 
   if (url.pathname.includes('/content/')) {
     // データ：通信を先に。だめならしまってあるもの
