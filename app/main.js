@@ -308,6 +308,9 @@ function renderSettings() {
     <label class="field">おつかれモードの問題数<select name="tiredQ">${[1, 2, 3, 5].map((n) => `<option value="${n}" ${Number(s.tiredQ) === n ? 'selected' : ''}>${n} 問</option>`).join('')}</select></label>
     <label class="field"><span>読み上げの速さ　<b id="rateV">${Number(s.rate).toFixed(1)}</b> 倍</span><input type="range" name="rate" min="0.6" max="1.8" step="0.1" value="${esc(s.rate)}"></label>
     ${canSpeak ? '<button type="button" class="btn small ghost" data-act="try">試しに聞く</button>' : '<p class="mist small">この端末では読み上げが使えません。</p>'}
+    <h2 class="h3">動画で見る</h2>
+    <label class="chk"><input type="checkbox" name="vAuto" ${s.vAuto ? 'checked' : ''}><span>答えたあと、解説を動画で始める</span></label>
+    <p class="mist small">解説をひとかたまりずつ、大きな字と声で流します。解説の上の「動画で見る」からも始められます。</p>
     <h2 class="h3">科目B で選ぶ 4 分野</h2>
     <p class="mist small">情報セキュリティ（必須）のほかに 4 つ。</p>
     <div class="checks">${fields.map((f) => `<label class="chk"><input type="checkbox" name="choiceB" value="${f.id}" ${ch.includes(f.id) ? 'checked' : ''}><span>${esc(f.name)}</span></label>`).join('')}</div>
@@ -351,6 +354,7 @@ function renderSettings() {
     if (t.name === 'examA' || t.name === 'examB') { if (t.value) setSetting(t.name, t.value); }
     else if (t.name === 'newQ' || t.name === 'tiredQ') setSetting(t.name, Number(t.value));
     else if (t.name === 'rate') setSetting('rate', Number(t.value));
+    else if (t.name === 'vAuto') setSetting('vAuto', t.checked);
     toast('保存しました');
   });
   f.addEventListener('input', (e) => { if (e.target.name === 'rate') $('#rateV').textContent = Number(e.target.value).toFixed(1); });
@@ -419,7 +423,7 @@ async function boot() {
     view('<section class="card"><h1>読み込めませんでした</h1><p>電波のある所で一度開くと、そのあとは圏外でも使えます。</p><button class="btn primary" onclick="location.reload()">もう一度</button></section>');
     return;
   }
-  initStore({ examA: D.plan.examA, examB: D.plan.examB, newQ: 0, tiredQ: D.plan.tired.minQ || 3, rate: 1, choiceB: D.syllabus.defaultChoiceB });
+  initStore({ examA: D.plan.examA, examB: D.plan.examB, newQ: 0, tiredQ: D.plan.tired.minQ || 3, rate: 1, vAuto: false, vSpeed: 1, choiceB: D.syllabus.defaultChoiceB });
   await loadItems();
   addEventListener('hashchange', route);
   // 同じ画面へのリンク（流れの途中から「今日の画面へ」など）でも描き直す

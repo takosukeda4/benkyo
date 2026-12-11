@@ -10,30 +10,59 @@ function pickVoice() {
 }
 if (canSpeak) { pickVoice(); speechSynthesis.addEventListener?.('voiceschanged', pickVoice); }
 
-// 長い文は途中で切れる端末があるので、句点で分けて順に読む
-const split = (t) => String(t || '').replace(/\\n|\n/g, '。').split(/(?<=[。！？!?])/).map((s) => s.trim()).filter((s) => s && s !== '。');
+// 日本語の声があるか（無ければ動画モードは時間で進める）
+export function hasJaVoice() { if (canSpeak && !voice) pickVoice(); return !!voice; }
+
+// 文に分ける（。！？と改行）。「…。」の閉じかっこは前の文に付け、短すぎるかけらも前にまぜる
+export function sentences(t) {
+  const out = [];
+  for (let s of String(t || '').split(/\n|\n|(?<=[。！？!?])/)) {
+    s = s.trim();
+    if (!s) continue;
+    const close = /^[」』）)】〕]+/.exec(s);
+    if (close && out.length) { out[out.length - 1] += close[0]; s = s.slice(close[0].length).trim(); if (!s) continue; }
+    if (out.length && s.length <= 3 && !/[。！？!?]$/.test(out[out.length - 1])) out[out.length - 1] += s;
+    else out.push(s);
+  }
+  return out.filter((s) => s !== '。');
+}
+
+// 1 回に読む長さ：長い文は途中で切れる端末があるので、読点で 80 字までに分ける
+const MAXLEN = 80;
+function chunks(s) {
+  if (s.length <= MAXLEN) return [s];
+  const out = [];
+  let cur = '';
+  for (const p of s.split(/(?<=[、，,])/)) {
+    if (cur && (cur + p).length > MAXLEN) { out.push(cur); cur = ''; }
+    cur += p;
+  }
+  if (cur) out.push(cur);
+  return out;
+}
 
 let token = 0;
 export function stop() { token += 1; if (canSpeak) speechSynthesis.cancel(); }
 
-// parts: [{text, onStart}] を順に読む。止めたら false で終わる
-export function speakParts(parts, { onEnd } = {}) {
+// parts: [{text, onStart}] を順に読む。止めたら onEnd は呼ばない。読めない端末や、ひとつも読めなかったとき（許可が無いなど）は onEnd(false)
+// opts.rate で速さを変えられる（無ければ設定の速さ）
+export function speakParts(parts, { onEnd, rate } = {}) {
   if (!canSpeak) { onEnd?.(false); return; }
   stop();
   const my = token;
   const queue = [];
-  parts.forEach((p, i) => split(p.text).forEach((s, j) => queue.push({ s, first: j === 0, i, p })));
-  let k = 0;
+  parts.forEach((p, i) => sentences(p.text).flatMap(chunks).forEach((s, j) => queue.push({ s, first: j === 0, i, p })));
+  let k = 0, said = 0;
   const next = () => {
     if (my !== token) return;
-    if (k >= queue.length) { onEnd?.(true); return; }
+    if (k >= queue.length) { onEnd?.(said > 0 || !queue.length); return; }
     const q = queue[k++];
     if (q.first) q.p.onStart?.(q.i);
     const u = new SpeechSynthesisUtterance(q.s);
     u.lang = 'ja-JP';
     if (voice) u.voice = voice;
-    u.rate = Number(st?.settings?.rate) || 1;
-    u.onend = next;
+    u.rate = Math.min(2, Math.max(0.5, Number(rate) || Number(st?.settings?.rate) || 1));
+    u.onend = () => { said += 1; next(); };
     u.onerror = () => { if (my === token) next(); };
     speechSynthesis.speak(u);
   };

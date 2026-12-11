@@ -4,6 +4,7 @@ import { D, imgUrl, cropUrl } from './data.js';
 import { st, answer, markDay } from './store.js';
 import { esc, br, KANA, $ } from './util.js';
 import { canSpeak, speakParts, stop } from './speech.js';
+import { openVideo, buildScript, videoBtn } from './video.js';
 
 let q = null;
 const TAG = { review: '復習', new: '新しい問題', retry: 'もう一度', practice: '練習' };
@@ -68,9 +69,16 @@ function renderQ() {
     else if (b.dataset.act === 'next') { stop(); q.i += 1; if (q.i < q.list.length) renderQ(); else finish(); }
     else if (b.dataset.act === 'quit') finish(true);
     else if (b.dataset.act === 'speak') speakExp(it, b);
+    else if (b.dataset.act === 'video') playVideo(it);
   };
   v.querySelector('.qtext')?.setAttribute('tabindex', '-1');
   v.querySelector('.qtext')?.focus({ preventScroll: true });
+}
+
+// 解説を動画モードで流す（タップの中で呼ぶ）。閉じたら文字の解説にもどる
+function playVideo(it) {
+  $('#view .verdict .speak')?.classList.remove('on');
+  openVideo(buildScript(it), { title: `${it.exam === 'R00S' ? '見本 ' : ''}問${it.no}　解説`, onClose: () => $('#view .vbtn')?.focus({ preventScroll: true }) });
 }
 
 function speakExp(it, btn) {
@@ -99,9 +107,10 @@ function choose(i) {
   }
   const fb = v.querySelector('.fb');
   fb.hidden = false;
-  fb.innerHTML = `<div class="verdict ${ok ? 'ok' : 'ng'}">${ok ? `${icon.star}<span>正解です</span>` : `<span>ちがいました。正解は <b>${KANA[it.ans]}</b></span>`}${canSpeak ? `<button class="iconbtn speak" data-act="speak" aria-label="解説を読み上げる">${icon.speak}</button>` : ''}</div>${expHtml(it)}${!ok && cur.type !== 'retry' && !q.tired ? '<p class="note">この問題は最後にもう一度出ます。</p>' : ''}`;
+  fb.innerHTML = `<div class="verdict ${ok ? 'ok' : 'ng'}">${ok ? `${icon.star}<span>正解です</span>` : `<span>ちがいました。正解は <b>${KANA[it.ans]}</b></span>`}${canSpeak ? `<button class="iconbtn speak" data-act="speak" aria-label="解説を読み上げる">${icon.speak}</button>` : ''}</div>${it.exp ? videoBtn() : ''}${expHtml(it)}${!ok && cur.type !== 'retry' && !q.tired ? '<p class="note">この問題は最後にもう一度出ます。</p>' : ''}`;
   v.querySelector('.qnext').hidden = false;
   if (navigator.vibrate && !ok && navigator.userActivation?.hasBeenActive !== false) { try { navigator.vibrate(30); } catch { /* */ } }
+  if (st.settings.vAuto && it.exp) { playVideo(it); return; }
   setTimeout(() => fb.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }), 60);
 }
 

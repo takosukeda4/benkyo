@@ -354,3 +354,71 @@ input[type="range"] { width: 100%; min-height: 44px; accent-color: var(--star); 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* 動画モード：解説をひとかたまりずつ、大きな字で流す */
+html.vopen, html.vopen body { overflow: hidden; }
+.vbtn { gap: 10px; background: rgba(124, 196, 255, .1); border-color: rgba(124, 196, 255, .4); color: var(--ink); }
+.vbtn svg { color: var(--sky); width: 22px; height: 22px; }
+.btn.big.vbtn { margin: 10px 0 12px; }
+.vplayer {
+  position: fixed; inset: 0; z-index: 45; display: flex; flex-direction: column;
+  background: var(--night2);
+  background-image: radial-gradient(700px 420px at 85% -5%, rgba(124, 196, 255, .10), transparent 60%), radial-gradient(600px 420px at -10% 105%, rgba(185, 166, 255, .08), transparent 60%);
+  animation: fade .25s ease-out;
+}
+.vtop { display: flex; align-items: center; gap: 8px; padding: 8px 12px; padding-top: max(8px, env(safe-area-inset-top)); }
+.vtitle { flex: 1; min-width: 0; text-align: center; font-family: var(--head); font-size: .88rem; color: var(--mist); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vstage { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; overflow-y: auto; padding: 4px 22px 12px; cursor: pointer; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; }
+.vinner { margin: auto 0; width: 100%; max-width: 620px; align-self: center; }
+.vscene { display: flex; justify-content: space-between; margin: 0 0 12px; font-family: var(--head); font-size: .82rem; letter-spacing: .14em; color: var(--sky); }
+.vcount { color: var(--mist); letter-spacing: .04em; }
+.vfig { display: block; width: 100%; margin: 0 0 18px; padding: 6px; border: 0; border-radius: 12px; background: #fff; cursor: zoom-in; animation: fade .5s ease-out; }
+.vfig img { display: block; width: 100%; height: auto; max-height: 30vh; object-fit: contain; }
+.vfig.vsvg { background: var(--night); padding: 0; overflow: hidden; aspect-ratio: 16 / 9; cursor: default; }
+.vfig.vsvg svg { display: block; width: 100%; height: auto; }
+.vtext { animation: vin .5s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes vin { from { opacity: 0; transform: translateY(14px); } }
+.v-big { margin: 0; font-size: 1.42rem; line-height: 1.8; font-weight: 700; letter-spacing: .03em; overflow-wrap: anywhere; }
+.v-sub { margin: 0 0 8px; color: var(--star); font-family: var(--head); font-size: .95rem; }
+.v-ans { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+.v-badge { padding: 4px 12px; border-radius: 999px; background: rgba(255, 224, 138, .14); color: var(--star); font-family: var(--head); font-size: .95rem; letter-spacing: .1em; }
+.v-kana { display: inline-grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; border: 2px solid currentColor; font-family: var(--head); font-size: 2rem; line-height: 1; }
+.v-ans .v-kana { color: var(--star); box-shadow: 0 0 28px -6px rgba(255, 224, 138, .55); }
+.v-ch { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.v-ch .v-kana { width: 52px; height: 52px; font-size: 1.6rem; }
+.v-mark { font-size: 2rem; line-height: 1; font-family: var(--head); }
+.v-judge { font-family: var(--head); font-size: 1rem; }
+.v-ch.ok { color: var(--star); }
+.v-ch.ng { color: var(--rose); }
+.v-ch.ng .v-kana { color: var(--mist); }
+.v-choice { margin: 0 0 12px; padding-left: 12px; border-left: 2px solid var(--line); color: var(--mist); font-size: .95rem; line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.v-lbl { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 10px; font-family: var(--head); color: var(--star); letter-spacing: .1em; }
+.v-lbl svg { width: 18px; height: 18px; }
+.v-key { padding: 14px 16px; border-radius: 14px; background: rgba(255, 224, 138, .07); border-left: 3px solid var(--star); }
+.v-end { text-align: center; cursor: default; }
+.vend-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 22px; }
+.vpause { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; background: rgba(7, 12, 24, .5); color: var(--ink); animation: fade .2s; }
+.vpause[hidden] { display: none; }
+.vpause span { display: grid; place-items: center; width: 76px; height: 76px; border-radius: 50%; background: rgba(238, 242, 248, .12); border: 1px solid var(--line); }
+.vpause svg { width: 34px; height: 34px; margin-left: 4px; }
+.vpause small { color: var(--mist); font-size: .86rem; }
+.vfoot { padding: 6px 0 calc(10px + var(--safe-b)); border-top: 1px solid var(--line); background: rgba(11, 18, 34, .6); }
+.vbar { position: relative; height: 6px; margin: 10px 18px 0; border-radius: 3px; background: rgba(238, 242, 248, .1); }
+.vbar .fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; background: linear-gradient(90deg, var(--sky), var(--star)); transition: width .6s ease; }
+.vbar b { position: absolute; top: -3px; width: 2px; height: 12px; margin-left: -1px; border-radius: 1px; background: var(--mist); opacity: .7; }
+.vchips { display: flex; gap: 6px; overflow-x: auto; padding: 10px 14px 2px; scrollbar-width: none; scroll-behavior: smooth; }
+.vchips::-webkit-scrollbar { display: none; }
+.vchips button { flex: none; max-width: 11em; min-height: 36px; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--mist); font-family: var(--head); font-size: .8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+.vchips button.past { color: var(--ink); }
+.vchips button.on { color: var(--night); background: var(--star); border-color: var(--star); }
+.vctl { display: flex; align-items: center; justify-content: center; gap: 18px; padding: 10px 14px 0; }
+.vctl .vplay { width: 64px; height: 64px; background: var(--star); color: var(--night); border-color: var(--star); }
+.vctl .vplay svg { width: 28px; height: 28px; }
+.vspeed { min-width: 64px; height: 48px; padding: 0 12px; border-radius: 24px; border: 1px solid var(--line); background: rgba(238, 242, 248, .04); color: var(--ink); font-family: var(--head); font-size: .95rem; cursor: pointer; }
+@media (max-height: 700px) {
+  .v-big { font-size: 1.3rem; line-height: 1.7; }
+  .vfig img { max-height: 26vh; }
+  .vctl .vplay { width: 56px; height: 56px; }
+  .vchips button { min-height: 34px; }
+}
+@media (min-width: 700px) { .v-big { font-size: 1.6rem; } }

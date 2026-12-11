@@ -1,12 +1,12 @@
 // 星の書斎 service worker：アプリと読んだデータを取っておき、圏外でも前に読んだ問題を解けるようにする
-const VER = 'v5';
+const VER = 'v6';
 const SHELL = `hoshi-shell-${VER}`;
 const DATA = 'hoshi-data';
 const FONTS = 'hoshi-fonts';
 const SHELL_FILES = [
   './', 'index.html', 'manifest.webmanifest',
   'app/style.css', 'app/main.js', 'app/util.js', 'app/store.js', 'app/data.js', 'app/ui.js', 'app/quiz.js',
-  'app/lesson.js', 'app/pmb.js', 'app/mock.js', 'app/sky.js', 'app/speech.js', 'app/sync.js',
+  'app/lesson.js', 'app/pmb.js', 'app/mock.js', 'app/sky.js', 'app/speech.js', 'app/video.js', 'app/sync.js',
   'app/icons/icon.svg', 'app/icons/icon-192.png', 'app/icons/icon-512.png', 'app/icons/apple-touch-icon.png',
 ];
 

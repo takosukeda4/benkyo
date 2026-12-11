@@ -4,6 +4,7 @@ import { D, loadLesson, loadSvg } from './data.js';
 import { st, save, markDay } from './store.js';
 import { esc, br, KANA, today, reduceMotion } from './util.js';
 import { canSpeak, speakParts, stop } from './speech.js';
+import { openVideo, buildLessonScript, videoBtn } from './video.js';
 
 // lesson が無いとき（準備中）は syllabus の見出しと覚えることで 1 枚だけ作る
 function fallback(id) {
@@ -25,6 +26,7 @@ export async function openLesson(id, { onDone, listen = false } = {}) {
     ${canSpeak ? `<button class="iconbtn speak" data-act="listen" aria-label="読み上げ">${icon.speak}</button>` : ''}
   </div>
   ${L.goal ? `<p class="goal">${esc(L.goal)}</p>` : ''}
+  ${cards.length ? videoBtn('wide') : ''}
   <div class="deck" tabindex="0" aria-label="レッスンのカード。左右にめくれます">
     ${cards.map((c, i) => `<section class="lcard" data-i="${i}" aria-label="${i + 1} 枚目">
       <h2>${esc(c.head)}</h2>
@@ -82,6 +84,7 @@ export async function openLesson(id, { onDone, listen = false } = {}) {
     if (a === 'quit') { stop(); if (listen && listened > 0) markDay('m', 1); onDone ? onDone({ quit: true }) : history.back(); }
     else if (a === 'prev') goCard(idx - 1);
     else if (a === 'nextc') goCard(idx + 1);
+    else if (a === 'video') { stop(); listenBtn?.classList.remove('on'); openVideo(buildLessonScript(L), { title: `${id}　${L.title}` }); }
     else if (a === 'listen') { if (b.classList.contains('on')) { stop(); b.classList.remove('on'); } else startListen(); }
     else if (b.classList.contains('ch') && !b.disabled) {
       const k = Number(b.dataset.k), i = Number(b.dataset.i);
