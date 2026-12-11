@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+<rect x="0" y="0" width="800" height="450" fill="#111a2e"/>
+<text x="400.0" y="46.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="28" fill="#ffe08a" text-anchor="middle" font-weight="bold">内部結合と左外部結合</text>
+<text x="130.0" y="95.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="20" fill="#eef2f8" text-anchor="middle">社員（氏名・部署番号）</text>
+<rect x="30" y="110" width="200" height="38" rx="6" fill="#1c2742" stroke="#9fb0c8" stroke-width="3"/>
+<text x="130.0" y="136.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="middle">佐藤　1</text>
+<rect x="30" y="154" width="200" height="38" rx="6" fill="#1c2742" stroke="#9fb0c8" stroke-width="3"/>
+<text x="130.0" y="180.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="middle">鈴木　2</text>
+<rect x="30" y="198" width="200" height="38" rx="6" fill="#1c2742" stroke="#ff8fa3" stroke-width="3"/>
+<text x="130.0" y="224.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#ff8fa3" text-anchor="middle">高橋　3</text>
+<text x="370.0" y="95.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="20" fill="#eef2f8" text-anchor="middle">部署（部署番号・部署名）</text>
+<rect x="270" y="110" width="200" height="38" rx="6" fill="#1c2742" stroke="#9fb0c8" stroke-width="3"/>
+<text x="370.0" y="136.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="middle">1　営業</text>
+<rect x="270" y="154" width="200" height="38" rx="6" fill="#1c2742" stroke="#9fb0c8" stroke-width="3"/>
+<text x="370.0" y="180.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="middle">2　総務</text>
+<text x="660.0" y="95.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#7cc4ff" text-anchor="middle" font-weight="bold">INNER JOIN</text>
+<rect x="540" y="110" width="240" height="38" rx="6" fill="#1c2742" stroke="#7cc4ff" stroke-width="3"/>
+<text x="660.0" y="136.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="middle">佐藤　営業</text>
+<rect x="540" y="154" width="240" height="38" rx="6" fill="#1c2742" stroke="#7cc4ff" stroke-width="3"/>
+<text x="660.0" y="180.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="middle">鈴木　総務</text>
+<text x="660.0" y="250.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#b9a6ff" text-anchor="middle" font-weight="bold">LEFT JOIN</text>
+<rect x="540" y="265" width="240" height="38" rx="6" fill="#1c2742" stroke="#b9a6ff" stroke-width="3"/>
+<text x="660.0" y="291.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="middle">佐藤　営業</text>
+<rect x="540" y="309" width="240" height="38" rx="6" fill="#1c2742" stroke="#b9a6ff" stroke-width="3"/>
+<text x="660.0" y="335.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="middle">鈴木　総務</text>
+<rect x="540" y="353" width="240" height="38" rx="6" fill="#1c2742" stroke="#b9a6ff" stroke-width="3"/>
+<text x="660.0" y="379.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#ff8fa3" text-anchor="middle">高橋　NULL</text>
+<line x1="470.0" y1="150.0" x2="526.0" y2="150.0" stroke="#7cc4ff" stroke-width="3" stroke-linecap="round"/>
+<polygon points="540.0,150.0 526.0,157.7 526.0,142.3" fill="#7cc4ff"/>
+<line x1="470.0" y1="190.0" x2="532.5" y2="288.2" stroke="#b9a6ff" stroke-width="3" stroke-linecap="round"/>
+<polygon points="540.0,300.0 526.0,292.3 539.0,284.1" fill="#b9a6ff"/>
+<text x="250.0" y="290.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#ff8fa3" text-anchor="middle">部署3は部署表に無い</text>
+<text x="250.0" y="335.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#7cc4ff" text-anchor="middle">内部：両方にある行だけ</text>
+<text x="250.0" y="380.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#b9a6ff" text-anchor="middle">左外部：左の表は全部残す</text>
+<text x="250.0" y="425.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="20" fill="#9fb0c8" text-anchor="middle">相手が無い所はNULL</text>
+</svg>

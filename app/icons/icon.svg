@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="30%" r="80%">
+      <stop offset="0" stop-color="#22305a"/>
+      <stop offset=".6" stop-color="#111a2e"/>
+      <stop offset="1" stop-color="#0a1020"/>
+    </radialGradient>
+    <radialGradient id="halo">
+      <stop offset="0" stop-color="#ffe08a" stop-opacity=".7"/>
+      <stop offset=".4" stop-color="#ffe08a" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#ffe08a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="page" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eef2f8"/>
+      <stop offset="1" stop-color="#c9d4e6"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <!-- 小さな星 -->
+  <g fill="#eef2f8">
+    <circle cx="118" cy="120" r="4" opacity=".8"/>
+    <circle cx="390" cy="106" r="3" opacity=".7"/>
+    <circle cx="420" cy="218" r="4" opacity=".8"/>
+    <circle cx="92" cy="236" r="3" opacity=".6"/>
+    <circle cx="300" cy="84" r="2.5" opacity=".6"/>
+  </g>
+  <!-- 星座の線 -->
+  <path d="M118 120 L188 168 L256 146 L330 176 L390 106" fill="none" stroke="#ffe08a" stroke-opacity=".55" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#ffe08a">
+    <circle cx="188" cy="168" r="7"/><circle cx="330" cy="176" r="7"/>
+  </g>
+  <!-- 大きな星 -->
+  <circle cx="256" cy="146" r="70" fill="url(#halo)"/>
+  <path d="M256 92 L270 130 L310 132 L278 156 L290 196 L256 172 L222 196 L234 156 L202 132 L242 130 Z" fill="#ffe08a"/>
+  <!-- ひらいた本 -->
+  <path d="M256 300 C 214 274, 156 268, 110 278 L110 392 C 156 382, 214 388, 256 414 Z" fill="url(#page)"/>
+  <path d="M256 300 C 298 274, 356 268, 402 278 L402 392 C 356 382, 298 388, 256 414 Z" fill="url(#page)"/>
+  <path d="M256 300 L256 414" stroke="#9fb0c8" stroke-width="4"/>
+  <g stroke="#9fb0c8" stroke-width="5" stroke-linecap="round" opacity=".8">
+    <path d="M140 308 C 170 302, 204 304, 232 316"/>
+    <path d="M140 336 C 170 330, 204 332, 232 344"/>
+    <path d="M280 316 C 308 304, 342 302, 372 308"/>
+    <path d="M280 344 C 308 332, 342 330, 372 336"/>
+  </g>
+  <!-- 光の筋 -->
+  <path d="M256 214 L256 286" stroke="#ffe08a" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 12" opacity=".8"/>
+</svg>

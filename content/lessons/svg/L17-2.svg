@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+<rect x="0" y="0" width="800" height="450" fill="#111a2e"/>
+<text x="400.0" y="46.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="28" fill="#ffe08a" text-anchor="middle" font-weight="bold">障害のあとはどう戻す？</text>
+<line x1="240.0" y1="105.0" x2="240.0" y2="365.0" stroke="#ffe08a" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 6"/>
+<line x1="480.0" y1="105.0" x2="480.0" y2="365.0" stroke="#ff8fa3" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 6"/>
+<text x="240.0" y="95.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="20" fill="#ffe08a" text-anchor="middle">チェックポイント</text>
+<text x="480.0" y="95.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="20" fill="#ff8fa3" text-anchor="middle">障害</text>
+<circle cx="30" cy="90" r="8" fill="#ffe08a"/>
+<text x="45.0" y="97.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="18" fill="#9fb0c8" text-anchor="start">＝コミット</text>
+<text x="20.0" y="148.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="start">T1</text>
+<line x1="90.0" y1="140.0" x2="200.0" y2="140.0" stroke="#7cc4ff" stroke-width="6" stroke-linecap="round"/>
+<circle cx="200" cy="140" r="9" fill="#ffe08a"/>
+<text x="500.0" y="148.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="20" fill="#9fb0c8" text-anchor="start">何もしない</text>
+<text x="20.0" y="198.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="start">T2</text>
+<line x1="150.0" y1="190.0" x2="380.0" y2="190.0" stroke="#7cc4ff" stroke-width="6" stroke-linecap="round"/>
+<circle cx="380" cy="190" r="9" fill="#ffe08a"/>
+<text x="500.0" y="198.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="20" fill="#8fe3b0" text-anchor="start">ロールフォワード</text>
+<text x="20.0" y="248.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="start">T3</text>
+<line x1="180.0" y1="240.0" x2="480.0" y2="240.0" stroke="#7cc4ff" stroke-width="6" stroke-linecap="round"/>
+<text x="500.0" y="248.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="20" fill="#ff8fa3" text-anchor="start">ロールバック</text>
+<text x="20.0" y="298.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="start">T4</text>
+<line x1="300.0" y1="290.0" x2="440.0" y2="290.0" stroke="#7cc4ff" stroke-width="6" stroke-linecap="round"/>
+<circle cx="440" cy="290" r="9" fill="#ffe08a"/>
+<text x="500.0" y="298.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="20" fill="#8fe3b0" text-anchor="start">ロールフォワード</text>
+<text x="20.0" y="348.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="start">T5</text>
+<line x1="360.0" y1="340.0" x2="480.0" y2="340.0" stroke="#7cc4ff" stroke-width="6" stroke-linecap="round"/>
+<text x="500.0" y="348.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="20" fill="#ff8fa3" text-anchor="start">ロールバック</text>
+<text x="400.0" y="400.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="20" fill="#8fe3b0" text-anchor="middle">CP後にコミット→更新後ログでやり直す</text>
+<text x="400.0" y="432.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="20" fill="#ff8fa3" text-anchor="middle">未コミット→更新前ログで取り消す</text>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+<rect x="0" y="0" width="800" height="450" fill="#111a2e"/>
+<text x="400.0" y="46.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="28" fill="#ffe08a" text-anchor="middle" font-weight="bold">可逆圧縮と非可逆圧縮</text>
+<text x="400.0" y="100.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="24" fill="#7cc4ff" text-anchor="middle" font-weight="bold">可逆（ZIP・PNG）</text>
+<rect x="60" y="120" width="180" height="70" rx="10" fill="#1c2742" stroke="#9fb0c8" stroke-width="3"/>
+<text x="150.0" y="162.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="middle">元データ</text>
+<line x1="240.0" y1="155.0" x2="296.0" y2="155.0" stroke="#7cc4ff" stroke-width="3" stroke-linecap="round"/>
+<polygon points="310.0,155.0 296.0,162.7 296.0,147.3" fill="#7cc4ff"/>
+<text x="275.0" y="140.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="18" fill="#9fb0c8" text-anchor="middle">縮める</text>
+<rect x="310" y="120" width="180" height="70" rx="10" fill="#1c2742" stroke="#9fb0c8" stroke-width="3"/>
+<text x="400.0" y="162.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="middle">圧縮</text>
+<line x1="490.0" y1="155.0" x2="546.0" y2="155.0" stroke="#7cc4ff" stroke-width="3" stroke-linecap="round"/>
+<polygon points="560.0,155.0 546.0,162.7 546.0,147.3" fill="#7cc4ff"/>
+<text x="525.0" y="140.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="18" fill="#9fb0c8" text-anchor="middle">戻す</text>
+<rect x="560" y="120" width="200" height="70" rx="10" fill="#1c2742" stroke="#8fe3b0" stroke-width="3"/>
+<text x="660.0" y="162.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#8fe3b0" text-anchor="middle">完全に同じ</text>
+<text x="400.0" y="260.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="24" fill="#b9a6ff" text-anchor="middle" font-weight="bold">非可逆（JPEG・MP3）</text>
+<rect x="60" y="280" width="180" height="70" rx="10" fill="#1c2742" stroke="#9fb0c8" stroke-width="3"/>
+<text x="150.0" y="322.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="middle">元データ</text>
+<line x1="240.0" y1="315.0" x2="296.0" y2="315.0" stroke="#b9a6ff" stroke-width="3" stroke-linecap="round"/>
+<polygon points="310.0,315.0 296.0,322.7 296.0,307.3" fill="#b9a6ff"/>
+<text x="275.0" y="300.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="18" fill="#9fb0c8" text-anchor="middle">縮める</text>
+<rect x="310" y="280" width="180" height="70" rx="10" fill="#1c2742" stroke="#9fb0c8" stroke-width="3"/>
+<text x="400.0" y="322.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="middle">強く圧縮</text>
+<line x1="490.0" y1="315.0" x2="546.0" y2="315.0" stroke="#b9a6ff" stroke-width="3" stroke-linecap="round"/>
+<polygon points="560.0,315.0 546.0,322.7 546.0,307.3" fill="#b9a6ff"/>
+<text x="525.0" y="300.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="18" fill="#9fb0c8" text-anchor="middle">戻す</text>
+<rect x="560" y="280" width="200" height="70" rx="10" fill="#1c2742" stroke="#ff8fa3" stroke-width="3"/>
+<text x="660.0" y="322.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#ff8fa3" text-anchor="middle">少し違う</text>
+<text x="400.0" y="405.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="middle">情報を少し捨てて小さくする</text>
+<text x="400.0" y="438.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="18" fill="#9fb0c8" text-anchor="middle">画像・音・動画で使う</text>
+</svg>

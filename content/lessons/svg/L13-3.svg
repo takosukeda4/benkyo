@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+<rect x="0" y="0" width="800" height="450" fill="#111a2e"/>
+<text x="400.0" y="46.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="28" fill="#ffe08a" text-anchor="middle" font-weight="bold">PWM：ONの割合で平均を変える</text>
+<line x1="120.0" y1="98.0" x2="260.0" y2="98.0" stroke="#9fb0c8" stroke-width="3" stroke-linecap="round"/>
+<text x="190.0" y="90.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="18" fill="#9fb0c8" text-anchor="middle">周期</text>
+<line x1="120.0" y1="155.0" x2="690.0" y2="155.0" stroke="#ffe08a" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 6"/>
+<polyline points="120.0,170.0 120.0,110.0 155.0,110.0 155.0,170.0 260.0,170.0 260.0,110.0 295.0,110.0 295.0,170.0 400.0,170.0 400.0,110.0 435.0,110.0 435.0,170.0 540.0,170.0 540.0,110.0 575.0,110.0 575.0,170.0 680.0,170.0" fill="none" stroke="#7cc4ff" stroke-width="4" stroke-linejoin="round"/>
+<text x="60.0" y="150.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="24" fill="#7cc4ff" text-anchor="middle" font-weight="bold">25%</text>
+<text x="740.0" y="162.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#ffe08a" text-anchor="middle">1.25V</text>
+<line x1="120.0" y1="275.0" x2="690.0" y2="275.0" stroke="#ffe08a" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 6"/>
+<polyline points="120.0,320.0 120.0,260.0 225.0,260.0 225.0,320.0 260.0,320.0 260.0,260.0 365.0,260.0 365.0,320.0 400.0,320.0 400.0,260.0 505.0,260.0 505.0,320.0 540.0,320.0 540.0,260.0 645.0,260.0 645.0,320.0 680.0,320.0" fill="none" stroke="#b9a6ff" stroke-width="4" stroke-linejoin="round"/>
+<text x="60.0" y="298.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="24" fill="#b9a6ff" text-anchor="middle" font-weight="bold">75%</text>
+<text x="740.0" y="282.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#ffe08a" text-anchor="middle">3.75V</text>
+<text x="400.0" y="375.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="middle">デューティ比＝ON時間÷周期</text>
+<text x="400.0" y="410.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#ffe08a" text-anchor="middle">5V×25%＝平均1.25V</text>
+<text x="400.0" y="440.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="18" fill="#9fb0c8" text-anchor="middle">ONの割合が大きいほど平均が上がる</text>
+</svg>

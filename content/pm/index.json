@@ -1,0 +1,644 @@
+{
+ "exams": [
+  {
+   "id": "R03H",
+   "label": "令和3年度 春期",
+   "qs": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d5ru-att/2021r03h_ap_pm_qs.pdf",
+   "ans": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d5ru-att/2021r03h_ap_pm_ans.pdf",
+   "cmnt": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d5ru-att/2021r03h_ap_pm_cmnt.pdf",
+   "items": [
+    {
+     "no": 1,
+     "field": "B1",
+     "title": "DNSのセキュリティ対策"
+    },
+    {
+     "no": 2,
+     "field": "B2",
+     "title": "情報システム戦略の策定"
+    },
+    {
+     "no": 3,
+     "field": "B3",
+     "title": "クラスタ分析に用いるk-means法"
+    },
+    {
+     "no": 4,
+     "field": "B4",
+     "title": "IoT技術を活用した駐車場管理システム"
+    },
+    {
+     "no": 5,
+     "field": "B5",
+     "title": "チャット機能の開発"
+    },
+    {
+     "no": 6,
+     "field": "B6",
+     "title": "経営分析システムのためのデータベース設計"
+    },
+    {
+     "no": 7,
+     "field": "B7",
+     "title": "ディジタル補聴器の設計"
+    },
+    {
+     "no": 8,
+     "field": "B8",
+     "title": "クーポン券発行システムの設計"
+    },
+    {
+     "no": 9,
+     "field": "B9",
+     "title": "プロジェクトのコスト見積り"
+    },
+    {
+     "no": 10,
+     "field": "B10",
+     "title": "SaaSを使った営業支援サービス"
+    },
+    {
+     "no": 11,
+     "field": "B11",
+     "title": "新会計システムのシステム監査"
+    }
+   ]
+  },
+  {
+   "id": "R03A",
+   "label": "令和3年度 秋期",
+   "qs": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_ap_pm_qs.pdf",
+   "ans": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_ap_pm_ans.pdf",
+   "cmnt": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000apad-att/2021r03a_ap_pm_cmnt.pdf",
+   "items": [
+    {
+     "no": 1,
+     "field": "B1",
+     "title": "オフィスのセキュリティ対策"
+    },
+    {
+     "no": 2,
+     "field": "B2",
+     "title": "食品会社でのマーケティング"
+    },
+    {
+     "no": 3,
+     "field": "B3",
+     "title": "一筆書き"
+    },
+    {
+     "no": 4,
+     "field": "B4",
+     "title": "クラウドストレージの利用"
+    },
+    {
+     "no": 5,
+     "field": "B5",
+     "title": "LANのネットワーク構成変更"
+    },
+    {
+     "no": 6,
+     "field": "B6",
+     "title": "企業向け電子書籍サービスの追加設計と実装"
+    },
+    {
+     "no": 7,
+     "field": "B7",
+     "title": "IoTを利用した養殖システム"
+    },
+    {
+     "no": 8,
+     "field": "B8",
+     "title": "データ中心設計"
+    },
+    {
+     "no": 9,
+     "field": "B9",
+     "title": "家電メーカでのアジャイル開発"
+    },
+    {
+     "no": 10,
+     "field": "B10",
+     "title": "変更管理"
+    },
+    {
+     "no": 11,
+     "field": "B11",
+     "title": "システム構築プロジェクトの監査"
+    }
+   ]
+  },
+  {
+   "id": "R04H",
+   "label": "令和4年度 春期",
+   "qs": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_ap_pm_qs.pdf",
+   "ans": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_ap_pm_ans.pdf",
+   "cmnt": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_ap_pm_cmnt.pdf",
+   "items": [
+    {
+     "no": 1,
+     "field": "B1",
+     "title": "通信販売サイトのセキュリティインシデント対応"
+    },
+    {
+     "no": 2,
+     "field": "B2",
+     "title": "化粧品製造販売会社でのゲーム理論を用いた事業戦略の検討"
+    },
+    {
+     "no": 3,
+     "field": "B3",
+     "title": "パズルの解答を求めるプログラム"
+    },
+    {
+     "no": 4,
+     "field": "B4",
+     "title": "クラウドサービスの活用"
+    },
+    {
+     "no": 5,
+     "field": "B5",
+     "title": "ネットワークの構成変更"
+    },
+    {
+     "no": 6,
+     "field": "B6",
+     "title": "クーポン発行サービス"
+    },
+    {
+     "no": 7,
+     "field": "B7",
+     "title": "ワイヤレス防犯カメラの設計"
+    },
+    {
+     "no": 8,
+     "field": "B8",
+     "title": "システム間のデータ連携方式"
+    },
+    {
+     "no": 9,
+     "field": "B9",
+     "title": "販売システムの再構築プロジェクトにおける調達とリスク"
+    },
+    {
+     "no": 10,
+     "field": "B10",
+     "title": "サービスマネジメントにおけるインシデント管理と問題管理"
+    },
+    {
+     "no": 11,
+     "field": "B11",
+     "title": "販売物流システムの監査"
+    }
+   ]
+  },
+  {
+   "id": "R04A",
+   "label": "令和4年度 秋期",
+   "qs": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_ap_pm_qs.pdf",
+   "ans": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_ap_pm_ans.pdf",
+   "cmnt": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_ap_pm_cmnt.pdf",
+   "items": [
+    {
+     "no": 1,
+     "field": "B1",
+     "title": "マルウェアへの対応策"
+    },
+    {
+     "no": 2,
+     "field": "B2",
+     "title": "教育サービス業の新規事業開発"
+    },
+    {
+     "no": 3,
+     "field": "B3",
+     "title": "迷路の探索処理"
+    },
+    {
+     "no": 4,
+     "field": "B4",
+     "title": "コンテナ型仮想化技術"
+    },
+    {
+     "no": 5,
+     "field": "B5",
+     "title": "テレワーク環境への移行"
+    },
+    {
+     "no": 6,
+     "field": "B6",
+     "title": "スマートデバイス管理システムのデータベース設計"
+    },
+    {
+     "no": 7,
+     "field": "B7",
+     "title": "傘シェアリングシステム"
+    },
+    {
+     "no": 8,
+     "field": "B8",
+     "title": "設計レビュー"
+    },
+    {
+     "no": 9,
+     "field": "B9",
+     "title": "プロジェクトのリスクマネジメント"
+    },
+    {
+     "no": 10,
+     "field": "B10",
+     "title": "サービス変更の計画"
+    },
+    {
+     "no": 11,
+     "field": "B11",
+     "title": "テレワーク環境の監査"
+    }
+   ]
+  },
+  {
+   "id": "R05H",
+   "label": "令和5年度 春期",
+   "qs": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_ap_pm_qs.pdf",
+   "ans": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_ap_pm_ans.pdf",
+   "cmnt": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_ap_pm_cmnt.pdf",
+   "items": [
+    {
+     "no": 1,
+     "field": "B1",
+     "title": "マルウェア対策"
+    },
+    {
+     "no": 2,
+     "field": "B2",
+     "title": "中堅の電子機器製造販売会社の経営戦略"
+    },
+    {
+     "no": 3,
+     "field": "B3",
+     "title": "多倍長整数の演算"
+    },
+    {
+     "no": 4,
+     "field": "B4",
+     "title": "ITニュース配信サービスの再構築"
+    },
+    {
+     "no": 5,
+     "field": "B5",
+     "title": "Webサイトの増設"
+    },
+    {
+     "no": 6,
+     "field": "B6",
+     "title": "KPI達成状況集計システムの開発"
+    },
+    {
+     "no": 7,
+     "field": "B7",
+     "title": "位置通知タグの設計"
+    },
+    {
+     "no": 8,
+     "field": "B8",
+     "title": "バージョン管理ツールの運用"
+    },
+    {
+     "no": 9,
+     "field": "B9",
+     "title": "金融機関システムの移行プロジェクト"
+    },
+    {
+     "no": 10,
+     "field": "B10",
+     "title": "クラウドサービスのサービス可用性管理"
+    },
+    {
+     "no": 11,
+     "field": "B11",
+     "title": "工場在庫管理システムの監査"
+    }
+   ]
+  },
+  {
+   "id": "R05A",
+   "label": "令和5年度 秋期",
+   "qs": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_ap_pm_qs.pdf",
+   "ans": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_ap_pm_ans.pdf",
+   "cmnt": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_ap_pm_cmnt.pdf",
+   "items": [
+    {
+     "no": 1,
+     "field": "B1",
+     "title": "電子メールのセキュリティ対策"
+    },
+    {
+     "no": 2,
+     "field": "B2",
+     "title": "バランススコアカードを用いたビジネス戦略策定"
+    },
+    {
+     "no": 3,
+     "field": "B3",
+     "title": "2分探索木"
+    },
+    {
+     "no": 4,
+     "field": "B4",
+     "title": "システム統合の方式設計"
+    },
+    {
+     "no": 5,
+     "field": "B5",
+     "title": "メールサーバの構築"
+    },
+    {
+     "no": 6,
+     "field": "B6",
+     "title": "在庫管理システム"
+    },
+    {
+     "no": 7,
+     "field": "B7",
+     "title": "トマトの自動収穫を行うロボット"
+    },
+    {
+     "no": 8,
+     "field": "B8",
+     "title": "スレッド処理"
+    },
+    {
+     "no": 9,
+     "field": "B9",
+     "title": "新たな金融サービスを提供するシステム開発プロジェクト"
+    },
+    {
+     "no": 10,
+     "field": "B10",
+     "title": "サービスレベル"
+    },
+    {
+     "no": 11,
+     "field": "B11",
+     "title": "情報システムに係るコンティンジェンシー計画の実効性の監査"
+    }
+   ]
+  },
+  {
+   "id": "R06H",
+   "label": "令和6年度 春期",
+   "qs": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_ap_pm_qs.pdf",
+   "ans": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_ap_pm_ans.pdf",
+   "cmnt": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_ap_pm_cmnt.pdf",
+   "items": [
+    {
+     "no": 1,
+     "field": "B1",
+     "title": "リモート環境のセキュリティ対策"
+    },
+    {
+     "no": 2,
+     "field": "B2",
+     "title": "物流業の事業計画"
+    },
+    {
+     "no": 3,
+     "field": "B3",
+     "title": "グラフのノード間の最短経路を求めるアルゴリズム"
+    },
+    {
+     "no": 4,
+     "field": "B4",
+     "title": "CRM(CustomerRelationshipManagement)システムの改修"
+    },
+    {
+     "no": 5,
+     "field": "B5",
+     "title": "クラウドサービスを活用した情報提供システムの構築"
+    },
+    {
+     "no": 6,
+     "field": "B6",
+     "title": "人事評価システムの設計と実装"
+    },
+    {
+     "no": 7,
+     "field": "B7",
+     "title": "業務用ホットコーヒーマシン"
+    },
+    {
+     "no": 8,
+     "field": "B8",
+     "title": "ダッシュボードの設計"
+    },
+    {
+     "no": 9,
+     "field": "B9",
+     "title": "IoT活用プロジェクトのマネジメント"
+    },
+    {
+     "no": 10,
+     "field": "B10",
+     "title": "テレワーク環境下のサービスマネジメント"
+    },
+    {
+     "no": 11,
+     "field": "B11",
+     "title": "支払管理システムの監査"
+    }
+   ]
+  },
+  {
+   "id": "R06A",
+   "label": "令和6年度 秋期",
+   "qs": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_ap_pm_qs.pdf",
+   "ans": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_ap_pm_ans.pdf",
+   "cmnt": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_ap_pm_cmnt.pdf",
+   "items": [
+    {
+     "no": 1,
+     "field": "B1",
+     "title": "Webサイトのセキュリティ"
+    },
+    {
+     "no": 2,
+     "field": "B2",
+     "title": "コーヒーチェーン店の成長戦略"
+    },
+    {
+     "no": 3,
+     "field": "B3",
+     "title": "素数を列挙するアルゴリズム"
+    },
+    {
+     "no": 4,
+     "field": "B4",
+     "title": "データ処理機能の配置"
+    },
+    {
+     "no": 5,
+     "field": "B5",
+     "title": "セキュアWebゲートウェイサービスの導入"
+    },
+    {
+     "no": 6,
+     "field": "B6",
+     "title": "トレーディングカードの個人間売買サイトの構築"
+    },
+    {
+     "no": 7,
+     "field": "B7",
+     "title": "スマートイヤホン"
+    },
+    {
+     "no": 8,
+     "field": "B8",
+     "title": "オブジェクト指向設計"
+    },
+    {
+     "no": 9,
+     "field": "B9",
+     "title": "電気機器メーカーの新たなプロジェクト"
+    },
+    {
+     "no": 10,
+     "field": "B10",
+     "title": "サービスデスクの立上げ"
+    },
+    {
+     "no": 11,
+     "field": "B11",
+     "title": "チャットボット導入における開発計画の監査"
+    }
+   ]
+  },
+  {
+   "id": "R07H",
+   "label": "令和7年度 春期",
+   "qs": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_ap_pm_qs.pdf",
+   "ans": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_ap_pm_ans.pdf",
+   "cmnt": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_ap_pm_cmnt.pdf",
+   "items": [
+    {
+     "no": 1,
+     "field": "B1",
+     "title": "サイバー攻撃への対策"
+    },
+    {
+     "no": 2,
+     "field": "B2",
+     "title": "企業の成長戦略"
+    },
+    {
+     "no": 3,
+     "field": "B3",
+     "title": "スライドパズルを解くプログラム"
+    },
+    {
+     "no": 4,
+     "field": "B4",
+     "title": "ビルエネルギーマネジメントシステムの非機能要件"
+    },
+    {
+     "no": 5,
+     "field": "B5",
+     "title": "社内LANの障害対応"
+    },
+    {
+     "no": 6,
+     "field": "B6",
+     "title": "販売管理システムの構築"
+    },
+    {
+     "no": 7,
+     "field": "B7",
+     "title": "電動キックボードのシェアリングシステム"
+    },
+    {
+     "no": 8,
+     "field": "B8",
+     "title": "エラーハンドリング"
+    },
+    {
+     "no": 9,
+     "field": "B9",
+     "title": "CCPM(CriticalChainProjectManagement)を用いたプロジェクトのスケジュール管理"
+    },
+    {
+     "no": 10,
+     "field": "B10",
+     "title": "容量・能力管理"
+    },
+    {
+     "no": 11,
+     "field": "B11",
+     "title": "勤務管理に関連するシステムの監査"
+    }
+   ]
+  },
+  {
+   "id": "R07A",
+   "label": "令和7年度 秋期",
+   "qs": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_pm_qs.pdf",
+   "ans": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_pm_ans.pdf",
+   "cmnt": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_ap_pm_cmnt.pdf",
+   "items": [
+    {
+     "no": 1,
+     "field": "B1",
+     "title": "企業グループのセキュリティ対策"
+    },
+    {
+     "no": 2,
+     "field": "B2",
+     "title": "スポーツウェアメーカーの事業領域拡大戦略"
+    },
+    {
+     "no": 3,
+     "field": "B3",
+     "title": "二つの列の最長共通部分列(LongestCommonSubsequence)の長さを求めるアルゴリズム"
+    },
+    {
+     "no": 4,
+     "field": "B4",
+     "title": "エッジコンピューティング"
+    },
+    {
+     "no": 5,
+     "field": "B5",
+     "title": "クラウドサービスへの移行"
+    },
+    {
+     "no": 6,
+     "field": "B6",
+     "title": "受講管理システムの改修"
+    },
+    {
+     "no": 7,
+     "field": "B7",
+     "title": "猫の自動給餌・健康監視システム"
+    },
+    {
+     "no": 8,
+     "field": "B8",
+     "title": "モバイルオーダーシステムの画面設計"
+    },
+    {
+     "no": 9,
+     "field": "B9",
+     "title": "ソフトウェア開発モデルが混在するプロジェクトのマネジメント"
+    },
+    {
+     "no": 10,
+     "field": "B10",
+     "title": "社内手続を扱うサービスデスク"
+    },
+    {
+     "no": 11,
+     "field": "B11",
+     "title": "情報システムのアクセス管理状況の点検に関する監査"
+    }
+   ]
+  }
+ ]
+}

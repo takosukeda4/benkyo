@@ -1,0 +1,84 @@
+{
+ "exams": [
+  {
+   "id": "R03H",
+   "label": "令和3年度 春期",
+   "mock": false,
+   "count": 80,
+   "figs": 21,
+   "figOnly": 2
+  },
+  {
+   "id": "R03A",
+   "label": "令和3年度 秋期",
+   "mock": false,
+   "count": 80,
+   "figs": 36,
+   "figOnly": 8
+  },
+  {
+   "id": "R04H",
+   "label": "令和4年度 春期",
+   "mock": false,
+   "count": 80,
+   "figs": 20,
+   "figOnly": 1
+  },
+  {
+   "id": "R04A",
+   "label": "令和4年度 秋期",
+   "mock": false,
+   "count": 80,
+   "figs": 25,
+   "figOnly": 4
+  },
+  {
+   "id": "R05H",
+   "label": "令和5年度 春期",
+   "mock": false,
+   "count": 80,
+   "figs": 23,
+   "figOnly": 5
+  },
+  {
+   "id": "R05A",
+   "label": "令和5年度 秋期",
+   "mock": false,
+   "count": 80,
+   "figs": 19,
+   "figOnly": 3
+  },
+  {
+   "id": "R06H",
+   "label": "令和6年度 春期",
+   "mock": false,
+   "count": 80,
+   "figs": 27,
+   "figOnly": 5
+  },
+  {
+   "id": "R06A",
+   "label": "令和6年度 秋期",
+   "mock": true,
+   "count": 80,
+   "figs": 20,
+   "figOnly": 2
+  },
+  {
+   "id": "R07H",
+   "label": "令和7年度 春期",
+   "mock": true,
+   "count": 80,
+   "figs": 26,
+   "figOnly": 1
+  },
+  {
+   "id": "R07A",
+   "label": "令和7年度 秋期",
+   "mock": true,
+   "count": 80,
+   "figs": 22,
+   "figOnly": 1
+  }
+ ]
+}

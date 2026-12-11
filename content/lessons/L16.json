@@ -1,0 +1,67 @@
+{
+  "id": "L16",
+  "title": "SQL",
+  "cats": [
+    "T09"
+  ],
+  "goal": "SELECT文が動く順番を知り、GROUP BY・HAVING・結合・副問合せを読める。",
+  "cards": [
+    {
+      "head": "SELECT文の形",
+      "text": "表からデータを取り出す基本の形は「SELECT 列 FROM 表 WHERE 条件」。たとえば SELECT 氏名 FROM 社員 WHERE 年齢 >= 30 は、社員表から30歳以上の人の氏名を取り出す。ORDER BY 列 で並べ替え、DESCを付けると大きい順になる。DISTINCTを付けると、同じ値の重複を1つにまとめる。"
+    },
+    {
+      "head": "動く順番を知る",
+      "text": "SQLは書いた順ではなく、FROM→WHERE→GROUP BY→HAVING→SELECT→ORDER BYの順に処理されると考えると読みやすい。WHEREは集計する前の1行ずつを絞り、GROUP BYで同じ値の行をまとめ、HAVINGはまとめた後のグループを絞る。SUM（合計）・AVG（平均）・COUNT（件数）などの集計関数は、グループごとに計算される。",
+      "svg": "svg/L16-1.svg"
+    },
+    {
+      "head": "例題：GROUP BYとHAVING",
+      "text": "表 売上（店, 金額）に(A,100)(A,300)(B,200)(B,50)(C,400)がある。SELECT 店, SUM(金額) FROM 売上 WHERE 金額 >= 100 GROUP BY 店 HAVING SUM(金額) >= 300 を順に追う。①WHEREで(B,50)が消える。②店ごとの合計はA＝400、B＝200、C＝400。③HAVINGで300以上が残り、結果はAとC。",
+      "svg": "svg/L16-2.svg"
+    },
+    {
+      "head": "結合（JOIN）",
+      "text": "結合は、2つの表を共通の列でつなぐこと。内部結合（INNER JOIN）は、両方の表に一致する行があるものだけを結果に出す。左外部結合（LEFT OUTER JOIN）は、左の表の行をすべて残し、右の表に相手が無ければ、その列をNULLにして出す。部署が見つからない社員も一覧に出したいときは、外部結合を使う。",
+      "svg": "svg/L16-3.svg"
+    },
+    {
+      "head": "副問合せ",
+      "text": "副問合せは、SELECT文の中に入れたもう1つのSELECT文。例：SELECT 氏名 FROM 社員 WHERE 部署番号 IN (SELECT 部署番号 FROM 部署 WHERE 所在地 = '大阪')。かっこの中が部署番号の一覧を作り、外側はそれに含まれる社員を選ぶ。外側の1行ごとに内側を実行するものを相関副問合せといい、EXISTSとよく組み合わせる。"
+    },
+    {
+      "head": "ひっかけに注意",
+      "text": "集計した結果を条件にするときは、WHEREではなくHAVINGに書く。WHERE SUM(金額) >= 300 は誤り。また、COUNT(*)はNULLを含むすべての行を数えるが、COUNT(列名)はその列がNULLの行を数えない。同じ表でも、どちらを使うかで件数が変わる選択肢に注意する。"
+    }
+  ],
+  "check": [
+    {
+      "q": "表 成績（氏名, 科目, 点数）から、科目ごとの平均点が70点以上の科目を求めたい。次の文の空欄に入る句はどれか。\nSELECT 科目 FROM 成績 GROUP BY 科目 [　　] AVG(点数) >= 70",
+      "choices": [
+        "WHERE",
+        "HAVING",
+        "ORDER BY",
+        "DISTINCT"
+      ],
+      "ans": 1,
+      "exp": "集計（AVG）した後のグループを絞るのでHAVING。WHEREは集計前の行に使う。"
+    },
+    {
+      "q": "社員表に5行あり、そのうち2行は電話番号がNULLである。SELECT COUNT(電話番号) FROM 社員 の結果はどれか。",
+      "choices": [
+        "2",
+        "3",
+        "5",
+        "NULL"
+      ],
+      "ans": 1,
+      "exp": "COUNT(列名)はNULLの行を数えないので5−2＝3。COUNT(*)なら5になる。"
+    }
+  ],
+  "keys": [
+    "動く順：FROM→WHERE→GROUP BY→HAVING→SELECT→ORDER BY",
+    "WHEREは集計前の行、HAVINGは集計後のグループを絞る",
+    "内部結合は一致した行だけ、左外部結合は左の表を全部残す",
+    "COUNT(*)はNULLも数え、COUNT(列名)は数えない"
+  ]
+}

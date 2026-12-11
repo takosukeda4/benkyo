@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+<rect x="0" y="0" width="800" height="450" fill="#111a2e"/>
+<text x="400.0" y="46.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="28" fill="#ffe08a" text-anchor="middle" font-weight="bold">例題：絞る→まとめる→絞る</text>
+<text x="100.0" y="95.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="20" fill="#eef2f8" text-anchor="middle">売上（店,金額）</text>
+<rect x="20" y="110" width="160" height="40" rx="6" fill="#1c2742" stroke="#9fb0c8" stroke-width="3"/>
+<text x="100.0" y="137.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="middle">A 100</text>
+<rect x="20" y="156" width="160" height="40" rx="6" fill="#1c2742" stroke="#9fb0c8" stroke-width="3"/>
+<text x="100.0" y="183.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="middle">A 300</text>
+<rect x="20" y="202" width="160" height="40" rx="6" fill="#1c2742" stroke="#9fb0c8" stroke-width="3"/>
+<text x="100.0" y="229.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="middle">B 200</text>
+<rect x="20" y="248" width="160" height="40" rx="6" fill="#1c2742" stroke="#ff8fa3" stroke-width="3"/>
+<text x="100.0" y="275.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#ff8fa3" text-anchor="middle">B 50</text>
+<rect x="20" y="294" width="160" height="40" rx="6" fill="#1c2742" stroke="#9fb0c8" stroke-width="3"/>
+<text x="100.0" y="321.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="middle">C 400</text>
+<line x1="180.0" y1="200.0" x2="206.0" y2="200.0" stroke="#7cc4ff" stroke-width="3" stroke-linecap="round"/>
+<polygon points="220.0,200.0 206.0,207.7 206.0,192.3" fill="#7cc4ff"/>
+<text x="300.0" y="95.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="20" fill="#7cc4ff" text-anchor="middle">①WHERE</text>
+<rect x="220" y="110" width="160" height="40" rx="6" fill="#1c2742" stroke="#9fb0c8" stroke-width="3"/>
+<text x="300.0" y="137.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="middle">A 100</text>
+<rect x="220" y="156" width="160" height="40" rx="6" fill="#1c2742" stroke="#9fb0c8" stroke-width="3"/>
+<text x="300.0" y="183.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="middle">A 300</text>
+<rect x="220" y="202" width="160" height="40" rx="6" fill="#1c2742" stroke="#9fb0c8" stroke-width="3"/>
+<text x="300.0" y="229.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="middle">B 200</text>
+<rect x="220" y="248" width="160" height="40" rx="6" fill="#1c2742" stroke="#9fb0c8" stroke-width="3"/>
+<text x="300.0" y="275.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="middle">C 400</text>
+<line x1="380.0" y1="200.0" x2="406.0" y2="200.0" stroke="#7cc4ff" stroke-width="3" stroke-linecap="round"/>
+<polygon points="420.0,200.0 406.0,207.7 406.0,192.3" fill="#7cc4ff"/>
+<text x="500.0" y="95.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="20" fill="#b9a6ff" text-anchor="middle">②GROUP BY</text>
+<rect x="420" y="110" width="160" height="40" rx="6" fill="#1c2742" stroke="#9fb0c8" stroke-width="3"/>
+<text x="500.0" y="137.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="middle">A 400</text>
+<rect x="420" y="156" width="160" height="40" rx="6" fill="#1c2742" stroke="#9fb0c8" stroke-width="3"/>
+<text x="500.0" y="183.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="middle">B 200</text>
+<rect x="420" y="202" width="160" height="40" rx="6" fill="#1c2742" stroke="#9fb0c8" stroke-width="3"/>
+<text x="500.0" y="229.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="middle">C 400</text>
+<line x1="580.0" y1="200.0" x2="606.0" y2="200.0" stroke="#7cc4ff" stroke-width="3" stroke-linecap="round"/>
+<polygon points="620.0,200.0 606.0,207.7 606.0,192.3" fill="#7cc4ff"/>
+<text x="700.0" y="95.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="20" fill="#ffe08a" text-anchor="middle">③HAVING</text>
+<rect x="620" y="110" width="160" height="40" rx="6" fill="#1c2742" stroke="#ffe08a" stroke-width="3"/>
+<text x="700.0" y="137.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#ffe08a" text-anchor="middle">A 400</text>
+<rect x="620" y="156" width="160" height="40" rx="6" fill="#1c2742" stroke="#ffe08a" stroke-width="3"/>
+<text x="700.0" y="183.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#ffe08a" text-anchor="middle">C 400</text>
+<text x="300.0" y="380.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="20" fill="#7cc4ff" text-anchor="middle">金額&gt;=100</text>
+<text x="500.0" y="380.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="20" fill="#b9a6ff" text-anchor="middle">店ごとに合計</text>
+<text x="700.0" y="380.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="20" fill="#ffe08a" text-anchor="middle">合計&gt;=300</text>
+<text x="400.0" y="428.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="20" fill="#ff8fa3" text-anchor="middle">B 50はWHEREで先に消える</text>
+</svg>

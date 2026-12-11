@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+<rect x="0" y="0" width="800" height="450" fill="#111a2e"/>
+<text x="400.0" y="46.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="28" fill="#ffe08a" text-anchor="middle" font-weight="bold">デッドロック：互いに待ち合う</text>
+<rect x="80" y="170" width="170" height="80" rx="10" fill="#1c2742" stroke="#7cc4ff" stroke-width="3"/>
+<text x="165.0" y="217.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="middle">プロセスA</text>
+<rect x="550" y="170" width="170" height="80" rx="10" fill="#1c2742" stroke="#b9a6ff" stroke-width="3"/>
+<text x="635.0" y="217.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="middle">プロセスB</text>
+<rect x="315" y="90" width="170" height="70" rx="10" fill="#1c2742" stroke="#9fb0c8" stroke-width="3"/>
+<text x="400.0" y="132.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="middle">資源X</text>
+<rect x="315" y="290" width="170" height="70" rx="10" fill="#1c2742" stroke="#9fb0c8" stroke-width="3"/>
+<text x="400.0" y="332.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="middle">資源Y</text>
+<line x1="315.0" y1="125.0" x2="213.0" y2="164.9" stroke="#8fe3b0" stroke-width="3" stroke-linecap="round"/>
+<polygon points="200.0,170.0 210.2,157.7 215.8,172.1" fill="#8fe3b0"/>
+<text x="150.0" y="110.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#8fe3b0" text-anchor="middle">①Xを確保</text>
+<line x1="485.0" y1="325.0" x2="588.3" y2="257.6" stroke="#8fe3b0" stroke-width="3" stroke-linecap="round"/>
+<polygon points="600.0,250.0 592.5,264.1 584.1,251.2" fill="#8fe3b0"/>
+<text x="650.0" y="350.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#8fe3b0" text-anchor="middle">②Yを確保</text>
+<line x1="200.0" y1="250.0" x2="302.8" y2="308.1" stroke="#ff8fa3" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 6"/>
+<polygon points="315.0,315.0 299.0,314.8 306.6,301.4" fill="#ff8fa3"/>
+<text x="150.0" y="350.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#ff8fa3" text-anchor="middle">③Yを待つ</text>
+<line x1="600.0" y1="170.0" x2="498.0" y2="130.1" stroke="#ff8fa3" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 6"/>
+<polygon points="485.0,125.0 500.8,122.9 495.2,137.3" fill="#ff8fa3"/>
+<text x="650.0" y="110.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#ff8fa3" text-anchor="middle">④Xを待つ</text>
+<text x="400.0" y="420.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#ffe08a" text-anchor="middle">確保の順番をそろえると防げる</text>
+</svg>

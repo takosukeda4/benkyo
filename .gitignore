@@ -1,0 +1,15 @@
+# 公開するのは、アプリ（index.html・sw.js・manifest・app/）と、問題・解説・図（content/）だけ。
+# 計画・道具・Python の部品などは、この PC の中だけに置く。
+/*
+!/.gitignore
+!/.nojekyll
+!/README.md
+!/index.html
+!/sw.js
+!/manifest.webmanifest
+!/app/
+!/content/
+**/__pycache__/
+*.pdf
+.env
+progress-token*

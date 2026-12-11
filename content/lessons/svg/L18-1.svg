@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+<rect x="0" y="0" width="800" height="450" fill="#111a2e"/>
+<text x="400.0" y="46.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="28" fill="#ffe08a" text-anchor="middle" font-weight="bold">OSI参照モデルの7階層</text>
+<text x="160.0" y="78.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="18" fill="#9fb0c8" text-anchor="middle">OSI</text>
+<text x="422.0" y="78.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="18" fill="#9fb0c8" text-anchor="middle">TCP/IP</text>
+<text x="662.0" y="78.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="18" fill="#9fb0c8" text-anchor="middle">中継する機器</text>
+<rect x="20" y="88" width="280" height="44" rx="6" fill="#1c2742" stroke="#9fb0c8" stroke-width="3"/>
+<text x="160.0" y="117.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="middle">7 アプリケーション</text>
+<rect x="20" y="136" width="280" height="44" rx="6" fill="#1c2742" stroke="#9fb0c8" stroke-width="3"/>
+<text x="160.0" y="165.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="middle">6 プレゼンテーション</text>
+<rect x="20" y="184" width="280" height="44" rx="6" fill="#1c2742" stroke="#9fb0c8" stroke-width="3"/>
+<text x="160.0" y="213.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="middle">5 セション</text>
+<rect x="20" y="232" width="280" height="44" rx="6" fill="#1c2742" stroke="#ffe08a" stroke-width="3"/>
+<text x="160.0" y="261.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="middle">4 トランスポート</text>
+<rect x="20" y="280" width="280" height="44" rx="6" fill="#1c2742" stroke="#ffe08a" stroke-width="3"/>
+<text x="160.0" y="309.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="middle">3 ネットワーク</text>
+<rect x="20" y="328" width="280" height="44" rx="6" fill="#1c2742" stroke="#9fb0c8" stroke-width="3"/>
+<text x="160.0" y="357.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="middle">2 データリンク</text>
+<rect x="20" y="376" width="280" height="44" rx="6" fill="#1c2742" stroke="#9fb0c8" stroke-width="3"/>
+<text x="160.0" y="405.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="middle">1 物理</text>
+<rect x="312" y="88" width="220" height="140" rx="6" fill="#1c2742" stroke="#7cc4ff" stroke-width="3"/>
+<text x="422.0" y="165.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="middle">アプリケーション</text>
+<rect x="312" y="232" width="220" height="44" rx="6" fill="#1c2742" stroke="#7cc4ff" stroke-width="3"/>
+<text x="422.0" y="261.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="middle">トランスポート</text>
+<rect x="312" y="280" width="220" height="44" rx="6" fill="#1c2742" stroke="#7cc4ff" stroke-width="3"/>
+<text x="422.0" y="309.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="middle">インターネット</text>
+<rect x="312" y="328" width="220" height="92" rx="6" fill="#1c2742" stroke="#7cc4ff" stroke-width="3"/>
+<text x="422.0" y="367.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="middle">ネットワーク</text>
+<text x="422.0" y="395.6" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="middle">インタフェース</text>
+<rect x="544" y="88" width="236" height="188" rx="6" fill="#1c2742" stroke="#b9a6ff" stroke-width="3"/>
+<text x="662.0" y="189.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="middle">ゲートウェイ</text>
+<rect x="544" y="280" width="236" height="44" rx="6" fill="#1c2742" stroke="#b9a6ff" stroke-width="3"/>
+<text x="662.0" y="309.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="middle">ルータ</text>
+<rect x="544" y="328" width="236" height="44" rx="6" fill="#1c2742" stroke="#b9a6ff" stroke-width="3"/>
+<text x="662.0" y="356.6" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="20" fill="#eef2f8" text-anchor="middle">L2スイッチ・ブリッジ</text>
+<rect x="544" y="376" width="236" height="44" rx="6" fill="#1c2742" stroke="#b9a6ff" stroke-width="3"/>
+<text x="662.0" y="405.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="middle">リピータ</text>
+</svg>

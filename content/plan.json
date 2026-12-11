@@ -1,0 +1,1418 @@
+{
+ "start": "2026-12-10",
+ "examA": "2027-02-14",
+ "examB": "2027-03-14",
+ "apply": [
+  "2027-01-27",
+  "2027-02-16"
+ ],
+ "windowA": [
+  "2027-02-06",
+  "2027-02-19"
+ ],
+ "windowB": [
+  "2027-03-03",
+  "2027-03-15"
+ ],
+ "phases": [
+  {
+   "id": "P0",
+   "name": "はじまり",
+   "goal": "毎日ワールドに来ることに慣れる"
+  },
+  {
+   "id": "P1",
+   "name": "星図をつくる",
+   "goal": "37本のレッスンで全分野を一周し、過去問を分野ごとに解く"
+  },
+  {
+   "id": "P2",
+   "name": "過去問をまわす",
+   "goal": "科目Aを仕上げる。模試で7割。科目Bを週3問"
+  },
+  {
+   "id": "P3",
+   "name": "科目Bに集中",
+   "goal": "選んだ5問を150分で通して6割"
+  }
+ ],
+ "b": {
+  "F": "選んだ4分野から順番に1問",
+  "F2": "選んだ4分野から2問",
+  "rot": "セキュリティ→選んだ4分野の順に1問",
+  "choose": "お試しの結果から4分野を決める",
+  "review": "解答例と採点講評を読む",
+  "set": "必須＋選んだ4問を150分で通し"
+ },
+ "tired": {
+  "minQ": 3,
+  "text": "疲れた日は3問か、レッスンを聞くだけで1日と数える"
+ },
+ "days": [
+  {
+   "date": "2026-12-10",
+   "phase": "P0",
+   "lessons": [
+    "L01"
+   ],
+   "cats": [
+    "T01"
+   ],
+   "newQ": 10,
+   "b": null,
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": "はじめの日。10問だけ解いて、星をひとつ灯す"
+  },
+  {
+   "date": "2026-12-11",
+   "phase": "P0",
+   "lessons": [
+    "L02"
+   ],
+   "cats": [
+    "T01"
+   ],
+   "newQ": 10,
+   "b": null,
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": ""
+  },
+  {
+   "date": "2026-12-12",
+   "phase": "P0",
+   "lessons": [
+    "L03",
+    "L04"
+   ],
+   "cats": [
+    "T01"
+   ],
+   "newQ": 25,
+   "b": null,
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": ""
+  },
+  {
+   "date": "2026-12-13",
+   "phase": "P0",
+   "lessons": [
+    "L05",
+    "L06"
+   ],
+   "cats": [
+    "T02"
+   ],
+   "newQ": 25,
+   "b": null,
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": "週のふりかえり。間違えた問題が復習に出てくる"
+  },
+  {
+   "date": "2026-12-14",
+   "phase": "P1",
+   "lessons": [
+    "L07"
+   ],
+   "cats": [
+    "T03"
+   ],
+   "newQ": 15,
+   "b": null,
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": ""
+  },
+  {
+   "date": "2026-12-15",
+   "phase": "P1",
+   "lessons": [
+    "L08"
+   ],
+   "cats": [
+    "T03"
+   ],
+   "newQ": 15,
+   "b": null,
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": ""
+  },
+  {
+   "date": "2026-12-16",
+   "phase": "P1",
+   "lessons": [
+    "L09"
+   ],
+   "cats": [
+    "T04"
+   ],
+   "newQ": 15,
+   "b": null,
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": ""
+  },
+  {
+   "date": "2026-12-17",
+   "phase": "P1",
+   "lessons": [
+    "L10"
+   ],
+   "cats": [
+    "T04"
+   ],
+   "newQ": 15,
+   "b": null,
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": ""
+  },
+  {
+   "date": "2026-12-18",
+   "phase": "P1",
+   "lessons": [
+    "L11"
+   ],
+   "cats": [
+    "T05"
+   ],
+   "newQ": 15,
+   "b": null,
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": ""
+  },
+  {
+   "date": "2026-12-19",
+   "phase": "P1",
+   "lessons": [
+    "L12",
+    "L13"
+   ],
+   "cats": [
+    "T05",
+    "T06"
+   ],
+   "newQ": 30,
+   "b": null,
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": ""
+  },
+  {
+   "date": "2026-12-20",
+   "phase": "P1",
+   "lessons": [],
+   "cats": [
+    "T01",
+    "T02",
+    "T03",
+    "T04",
+    "T05",
+    "T06"
+   ],
+   "newQ": 20,
+   "b": null,
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": "ミニ模試の日：ここまでの分野を混ぜて解く"
+  },
+  {
+   "date": "2026-12-21",
+   "phase": "P1",
+   "lessons": [
+    "L14"
+   ],
+   "cats": [
+    "T07",
+    "T08"
+   ],
+   "newQ": 15,
+   "b": null,
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": ""
+  },
+  {
+   "date": "2026-12-22",
+   "phase": "P1",
+   "lessons": [
+    "L15"
+   ],
+   "cats": [
+    "T09"
+   ],
+   "newQ": 15,
+   "b": null,
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": ""
+  },
+  {
+   "date": "2026-12-23",
+   "phase": "P1",
+   "lessons": [
+    "L16"
+   ],
+   "cats": [
+    "T09"
+   ],
+   "newQ": 15,
+   "b": null,
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": ""
+  },
+  {
+   "date": "2026-12-24",
+   "phase": "P1",
+   "lessons": [
+    "L17"
+   ],
+   "cats": [
+    "T09"
+   ],
+   "newQ": 15,
+   "b": null,
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": ""
+  },
+  {
+   "date": "2026-12-25",
+   "phase": "P1",
+   "lessons": [
+    "L18"
+   ],
+   "cats": [
+    "T10"
+   ],
+   "newQ": 15,
+   "b": null,
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": ""
+  },
+  {
+   "date": "2026-12-26",
+   "phase": "P1",
+   "lessons": [
+    "L19",
+    "L20"
+   ],
+   "cats": [
+    "T10"
+   ],
+   "newQ": 30,
+   "b": null,
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": ""
+  },
+  {
+   "date": "2026-12-27",
+   "phase": "P1",
+   "lessons": [],
+   "cats": [
+    "T07",
+    "T08",
+    "T09",
+    "T10"
+   ],
+   "newQ": 20,
+   "b": null,
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": "ミニ模試の日：データベースとネットワーク"
+  },
+  {
+   "date": "2026-12-28",
+   "phase": "P1",
+   "lessons": [
+    "L21"
+   ],
+   "cats": [
+    "T11"
+   ],
+   "newQ": 15,
+   "b": null,
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": "ここから1週間はセキュリティ。科目Bの必須問題にも効く"
+  },
+  {
+   "date": "2026-12-29",
+   "phase": "P1",
+   "lessons": [
+    "L22"
+   ],
+   "cats": [
+    "T11"
+   ],
+   "newQ": 15,
+   "b": null,
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": ""
+  },
+  {
+   "date": "2026-12-30",
+   "phase": "P1",
+   "lessons": [
+    "L23"
+   ],
+   "cats": [
+    "T11"
+   ],
+   "newQ": 15,
+   "b": null,
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": ""
+  },
+  {
+   "date": "2026-12-31",
+   "phase": "P1",
+   "lessons": [
+    "L24"
+   ],
+   "cats": [
+    "T11"
+   ],
+   "newQ": 10,
+   "b": null,
+   "mock": null,
+   "exam": null,
+   "light": true,
+   "note": "大晦日は軽めに"
+  },
+  {
+   "date": "2027-01-01",
+   "phase": "P1",
+   "lessons": [],
+   "cats": [
+    "T11"
+   ],
+   "newQ": 5,
+   "b": null,
+   "mock": null,
+   "exam": null,
+   "light": true,
+   "note": "元日。復習を少しだけ。星を眺めるだけの日でもよい"
+  },
+  {
+   "date": "2027-01-02",
+   "phase": "P1",
+   "lessons": [
+    "L25"
+   ],
+   "cats": [
+    "T11"
+   ],
+   "newQ": 25,
+   "b": "B1",
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": "科目Bのお試し：情報セキュリティを1問"
+  },
+  {
+   "date": "2027-01-03",
+   "phase": "P1",
+   "lessons": [
+    "L26"
+   ],
+   "cats": [
+    "T11"
+   ],
+   "newQ": 20,
+   "b": null,
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": ""
+  },
+  {
+   "date": "2027-01-04",
+   "phase": "P1",
+   "lessons": [
+    "L27"
+   ],
+   "cats": [
+    "T12",
+    "T13"
+   ],
+   "newQ": 15,
+   "b": null,
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": ""
+  },
+  {
+   "date": "2027-01-05",
+   "phase": "P1",
+   "lessons": [
+    "L28"
+   ],
+   "cats": [
+    "T12"
+   ],
+   "newQ": 15,
+   "b": null,
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": ""
+  },
+  {
+   "date": "2027-01-06",
+   "phase": "P1",
+   "lessons": [
+    "L29"
+   ],
+   "cats": [
+    "T12"
+   ],
+   "newQ": 15,
+   "b": null,
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": ""
+  },
+  {
+   "date": "2027-01-07",
+   "phase": "P1",
+   "lessons": [
+    "L30"
+   ],
+   "cats": [
+    "M14"
+   ],
+   "newQ": 15,
+   "b": null,
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": ""
+  },
+  {
+   "date": "2027-01-08",
+   "phase": "P1",
+   "lessons": [
+    "L31"
+   ],
+   "cats": [
+    "M14"
+   ],
+   "newQ": 15,
+   "b": null,
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": ""
+  },
+  {
+   "date": "2027-01-09",
+   "phase": "P1",
+   "lessons": [
+    "L32",
+    "L33"
+   ],
+   "cats": [
+    "M15",
+    "M16"
+   ],
+   "newQ": 30,
+   "b": "B9",
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": "科目Bのお試し：プロジェクトマネジメント"
+  },
+  {
+   "date": "2027-01-10",
+   "phase": "P1",
+   "lessons": [],
+   "cats": [
+    "T11",
+    "T12",
+    "T13",
+    "M14",
+    "M15",
+    "M16"
+   ],
+   "newQ": 20,
+   "b": "B10",
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": "科目Bのお試し：ITサービスマネジメント"
+  },
+  {
+   "date": "2027-01-11",
+   "phase": "P1",
+   "lessons": [
+    "L34"
+   ],
+   "cats": [
+    "S19",
+    "S21"
+   ],
+   "newQ": 25,
+   "b": "B11",
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": "成人の日。科目Bのお試し：システム監査"
+  },
+  {
+   "date": "2027-01-12",
+   "phase": "P1",
+   "lessons": [
+    "L35"
+   ],
+   "cats": [
+    "S17",
+    "S18",
+    "S20"
+   ],
+   "newQ": 15,
+   "b": null,
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": ""
+  },
+  {
+   "date": "2027-01-13",
+   "phase": "P1",
+   "lessons": [
+    "L36"
+   ],
+   "cats": [
+    "S22"
+   ],
+   "newQ": 15,
+   "b": null,
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": ""
+  },
+  {
+   "date": "2027-01-14",
+   "phase": "P1",
+   "lessons": [
+    "L37"
+   ],
+   "cats": [
+    "S23"
+   ],
+   "newQ": 15,
+   "b": null,
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": ""
+  },
+  {
+   "date": "2027-01-15",
+   "phase": "P1",
+   "lessons": [],
+   "cats": [
+    "S17",
+    "S18",
+    "S19",
+    "S20",
+    "S21",
+    "S22",
+    "S23"
+   ],
+   "newQ": 15,
+   "b": null,
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": "これで星図が一周。全分野の星座がそろう"
+  },
+  {
+   "date": "2027-01-16",
+   "phase": "P1",
+   "lessons": [],
+   "cats": [
+    "*"
+   ],
+   "newQ": 30,
+   "b": "B2",
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": "科目Bのお試し：経営戦略。技術が好きならデータベースかネットワークも1問"
+  },
+  {
+   "date": "2027-01-17",
+   "phase": "P1",
+   "lessons": [],
+   "cats": [
+    "*"
+   ],
+   "newQ": 20,
+   "b": "choose",
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": "科目Bで選ぶ4分野を決める日（必須のセキュリティ＋4）"
+  },
+  {
+   "date": "2027-01-18",
+   "phase": "P2",
+   "lessons": [],
+   "cats": [
+    "*"
+   ],
+   "newQ": 15,
+   "b": "B1",
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": "過去問をまわす期間。毎日の問題は全分野から、苦手なものほど多く出る"
+  },
+  {
+   "date": "2027-01-19",
+   "phase": "P2",
+   "lessons": [],
+   "cats": [
+    "*"
+   ],
+   "newQ": 15,
+   "b": null,
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": ""
+  },
+  {
+   "date": "2027-01-20",
+   "phase": "P2",
+   "lessons": [],
+   "cats": [
+    "*"
+   ],
+   "newQ": 15,
+   "b": "F",
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": ""
+  },
+  {
+   "date": "2027-01-21",
+   "phase": "P2",
+   "lessons": [],
+   "cats": [
+    "*"
+   ],
+   "newQ": 15,
+   "b": null,
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": ""
+  },
+  {
+   "date": "2027-01-22",
+   "phase": "P2",
+   "lessons": [],
+   "cats": [
+    "*"
+   ],
+   "newQ": 15,
+   "b": "F",
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": ""
+  },
+  {
+   "date": "2027-01-23",
+   "phase": "P2",
+   "lessons": [],
+   "cats": [],
+   "newQ": 0,
+   "b": null,
+   "mock": "R06A",
+   "exam": null,
+   "light": false,
+   "note": "模試：令和6年度秋期の80問を150分で通して解く"
+  },
+  {
+   "date": "2027-01-24",
+   "phase": "P2",
+   "lessons": [],
+   "cats": [
+    "*"
+   ],
+   "newQ": 20,
+   "b": "F2",
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": ""
+  },
+  {
+   "date": "2027-01-25",
+   "phase": "P2",
+   "lessons": [],
+   "cats": [
+    "*"
+   ],
+   "newQ": 15,
+   "b": "B1",
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": ""
+  },
+  {
+   "date": "2027-01-26",
+   "phase": "P2",
+   "lessons": [],
+   "cats": [
+    "*"
+   ],
+   "newQ": 15,
+   "b": null,
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": ""
+  },
+  {
+   "date": "2027-01-27",
+   "phase": "P2",
+   "lessons": [],
+   "cats": [
+    "*"
+   ],
+   "newQ": 15,
+   "b": "F",
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": "申込開始の日。科目A・科目Bの会場と日時を両方予約する（例：2/14と3/14）"
+  },
+  {
+   "date": "2027-01-28",
+   "phase": "P2",
+   "lessons": [],
+   "cats": [
+    "*"
+   ],
+   "newQ": 15,
+   "b": null,
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": ""
+  },
+  {
+   "date": "2027-01-29",
+   "phase": "P2",
+   "lessons": [],
+   "cats": [
+    "*"
+   ],
+   "newQ": 15,
+   "b": "F",
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": ""
+  },
+  {
+   "date": "2027-01-30",
+   "phase": "P2",
+   "lessons": [],
+   "cats": [],
+   "newQ": 0,
+   "b": null,
+   "mock": "weak80",
+   "exam": null,
+   "light": false,
+   "note": "苦手80問の模試"
+  },
+  {
+   "date": "2027-01-31",
+   "phase": "P2",
+   "lessons": [],
+   "cats": [
+    "*"
+   ],
+   "newQ": 20,
+   "b": "F2",
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": ""
+  },
+  {
+   "date": "2027-02-01",
+   "phase": "P2",
+   "lessons": [],
+   "cats": [
+    "*"
+   ],
+   "newQ": 15,
+   "b": "B1",
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": ""
+  },
+  {
+   "date": "2027-02-02",
+   "phase": "P2",
+   "lessons": [],
+   "cats": [
+    "*"
+   ],
+   "newQ": 15,
+   "b": null,
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": ""
+  },
+  {
+   "date": "2027-02-03",
+   "phase": "P2",
+   "lessons": [],
+   "cats": [
+    "*"
+   ],
+   "newQ": 15,
+   "b": "F",
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": ""
+  },
+  {
+   "date": "2027-02-04",
+   "phase": "P2",
+   "lessons": [],
+   "cats": [
+    "*"
+   ],
+   "newQ": 15,
+   "b": null,
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": ""
+  },
+  {
+   "date": "2027-02-05",
+   "phase": "P2",
+   "lessons": [],
+   "cats": [
+    "*"
+   ],
+   "newQ": 15,
+   "b": "F",
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": ""
+  },
+  {
+   "date": "2027-02-06",
+   "phase": "P2",
+   "lessons": [],
+   "cats": [],
+   "newQ": 0,
+   "b": null,
+   "mock": "R07H",
+   "exam": null,
+   "light": false,
+   "note": "模試：令和7年度春期"
+  },
+  {
+   "date": "2027-02-07",
+   "phase": "P2",
+   "lessons": [],
+   "cats": [
+    "*"
+   ],
+   "newQ": 20,
+   "b": "F2",
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": ""
+  },
+  {
+   "date": "2027-02-08",
+   "phase": "P2",
+   "lessons": [],
+   "cats": [
+    "*"
+   ],
+   "newQ": 15,
+   "b": "B1",
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": ""
+  },
+  {
+   "date": "2027-02-09",
+   "phase": "P2",
+   "lessons": [],
+   "cats": [
+    "*"
+   ],
+   "newQ": 15,
+   "b": null,
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": ""
+  },
+  {
+   "date": "2027-02-10",
+   "phase": "P2",
+   "lessons": [],
+   "cats": [
+    "*"
+   ],
+   "newQ": 15,
+   "b": "F",
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": ""
+  },
+  {
+   "date": "2027-02-11",
+   "phase": "P2",
+   "lessons": [],
+   "cats": [],
+   "newQ": 0,
+   "b": null,
+   "mock": "R07A",
+   "exam": null,
+   "light": false,
+   "note": "建国記念の日。模試：令和7年度秋期（最後の通し）"
+  },
+  {
+   "date": "2027-02-12",
+   "phase": "P2",
+   "lessons": [],
+   "cats": [
+    "*"
+   ],
+   "newQ": 0,
+   "b": null,
+   "mock": null,
+   "exam": null,
+   "light": true,
+   "note": "新しいことはしない。間違えた問題の見直しだけ"
+  },
+  {
+   "date": "2027-02-13",
+   "phase": "P2",
+   "lessons": [],
+   "cats": [
+    "*"
+   ],
+   "newQ": 0,
+   "b": null,
+   "mock": null,
+   "exam": null,
+   "light": true,
+   "note": "前日。復習を少しだけにして、早く寝る"
+  },
+  {
+   "date": "2027-02-14",
+   "phase": "P2",
+   "lessons": [],
+   "cats": [],
+   "newQ": 0,
+   "b": null,
+   "mock": null,
+   "exam": "A",
+   "light": false,
+   "note": "科目A 受験日（予約した日に合わせる）"
+  },
+  {
+   "date": "2027-02-15",
+   "phase": "P3",
+   "lessons": [],
+   "cats": [],
+   "newQ": 0,
+   "b": null,
+   "mock": null,
+   "exam": null,
+   "light": true,
+   "note": "科目Aおつかれさま。今日は休み"
+  },
+  {
+   "date": "2027-02-16",
+   "phase": "P3",
+   "lessons": [],
+   "cats": [],
+   "newQ": 0,
+   "b": "rot",
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": ""
+  },
+  {
+   "date": "2027-02-17",
+   "phase": "P3",
+   "lessons": [],
+   "cats": [],
+   "newQ": 0,
+   "b": "rot",
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": ""
+  },
+  {
+   "date": "2027-02-18",
+   "phase": "P3",
+   "lessons": [],
+   "cats": [],
+   "newQ": 0,
+   "b": "rot",
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": ""
+  },
+  {
+   "date": "2027-02-19",
+   "phase": "P3",
+   "lessons": [],
+   "cats": [],
+   "newQ": 0,
+   "b": "rot",
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": ""
+  },
+  {
+   "date": "2027-02-20",
+   "phase": "P3",
+   "lessons": [],
+   "cats": [],
+   "newQ": 0,
+   "b": {
+    "set": "R06A"
+   },
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": "科目Bの通し：令和6年度秋期の5問を150分で"
+  },
+  {
+   "date": "2027-02-21",
+   "phase": "P3",
+   "lessons": [],
+   "cats": [],
+   "newQ": 0,
+   "b": "review",
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": "土曜の通しの解答例と採点講評を読む。苦手な分野をもう1問"
+  },
+  {
+   "date": "2027-02-22",
+   "phase": "P3",
+   "lessons": [],
+   "cats": [],
+   "newQ": 0,
+   "b": "rot",
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": ""
+  },
+  {
+   "date": "2027-02-23",
+   "phase": "P3",
+   "lessons": [],
+   "cats": [],
+   "newQ": 0,
+   "b": "F2",
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": "天皇誕生日。科目Bを2問"
+  },
+  {
+   "date": "2027-02-24",
+   "phase": "P3",
+   "lessons": [],
+   "cats": [],
+   "newQ": 0,
+   "b": "rot",
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": ""
+  },
+  {
+   "date": "2027-02-25",
+   "phase": "P3",
+   "lessons": [],
+   "cats": [],
+   "newQ": 0,
+   "b": "rot",
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": ""
+  },
+  {
+   "date": "2027-02-26",
+   "phase": "P3",
+   "lessons": [],
+   "cats": [],
+   "newQ": 0,
+   "b": "rot",
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": ""
+  },
+  {
+   "date": "2027-02-27",
+   "phase": "P3",
+   "lessons": [],
+   "cats": [],
+   "newQ": 0,
+   "b": {
+    "set": "R07H"
+   },
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": "科目Bの通し：令和7年度春期"
+  },
+  {
+   "date": "2027-02-28",
+   "phase": "P3",
+   "lessons": [],
+   "cats": [],
+   "newQ": 0,
+   "b": "review",
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": "土曜の通しの解答例と採点講評を読む。苦手な分野をもう1問"
+  },
+  {
+   "date": "2027-03-01",
+   "phase": "P3",
+   "lessons": [],
+   "cats": [],
+   "newQ": 0,
+   "b": "rot",
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": ""
+  },
+  {
+   "date": "2027-03-02",
+   "phase": "P3",
+   "lessons": [],
+   "cats": [],
+   "newQ": 0,
+   "b": "rot",
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": ""
+  },
+  {
+   "date": "2027-03-03",
+   "phase": "P3",
+   "lessons": [],
+   "cats": [],
+   "newQ": 0,
+   "b": "rot",
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": ""
+  },
+  {
+   "date": "2027-03-04",
+   "phase": "P3",
+   "lessons": [],
+   "cats": [],
+   "newQ": 0,
+   "b": "rot",
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": ""
+  },
+  {
+   "date": "2027-03-05",
+   "phase": "P3",
+   "lessons": [],
+   "cats": [],
+   "newQ": 0,
+   "b": "rot",
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": ""
+  },
+  {
+   "date": "2027-03-06",
+   "phase": "P3",
+   "lessons": [],
+   "cats": [],
+   "newQ": 0,
+   "b": {
+    "set": "R07A"
+   },
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": "科目Bの通し：令和7年度秋期（最後の通し）"
+  },
+  {
+   "date": "2027-03-07",
+   "phase": "P3",
+   "lessons": [],
+   "cats": [],
+   "newQ": 0,
+   "b": "review",
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": "土曜の通しの解答例と採点講評を読む。苦手な分野をもう1問"
+  },
+  {
+   "date": "2027-03-08",
+   "phase": "P3",
+   "lessons": [],
+   "cats": [],
+   "newQ": 0,
+   "b": "rot",
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": ""
+  },
+  {
+   "date": "2027-03-09",
+   "phase": "P3",
+   "lessons": [],
+   "cats": [],
+   "newQ": 0,
+   "b": "rot",
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": ""
+  },
+  {
+   "date": "2027-03-10",
+   "phase": "P3",
+   "lessons": [],
+   "cats": [],
+   "newQ": 0,
+   "b": "rot",
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": ""
+  },
+  {
+   "date": "2027-03-11",
+   "phase": "P3",
+   "lessons": [],
+   "cats": [],
+   "newQ": 0,
+   "b": "rot",
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": ""
+  },
+  {
+   "date": "2027-03-12",
+   "phase": "P3",
+   "lessons": [],
+   "cats": [],
+   "newQ": 0,
+   "b": "rot",
+   "mock": null,
+   "exam": null,
+   "light": false,
+   "note": ""
+  },
+  {
+   "date": "2027-03-13",
+   "phase": "P3",
+   "lessons": [],
+   "cats": [],
+   "newQ": 0,
+   "b": null,
+   "mock": null,
+   "exam": null,
+   "light": true,
+   "note": "前日。解答例の言い回しを眺めるだけにして、早く寝る"
+  },
+  {
+   "date": "2027-03-14",
+   "phase": "P3",
+   "lessons": [],
+   "cats": [],
+   "newQ": 0,
+   "b": null,
+   "mock": null,
+   "exam": "B",
+   "light": false,
+   "note": "科目B 受験日（予約した日に合わせる）"
+  }
+ ]
+}

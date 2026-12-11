@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+<rect x="0" y="0" width="800" height="450" fill="#111a2e"/>
+<text x="400.0" y="46.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="28" fill="#ffe08a" text-anchor="middle" font-weight="bold">画像1枚は何バイト？</text>
+<rect x="20" y="110" width="230" height="150" rx="10" fill="#1c2742" stroke="#7cc4ff" stroke-width="3"/>
+<text x="135.0" y="163.7" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#7cc4ff" text-anchor="middle">①画素の数</text>
+<text x="135.0" y="192.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="middle">1920×1080</text>
+<text x="135.0" y="220.9" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="middle">＝2,073,600</text>
+<rect x="285" y="110" width="230" height="150" rx="10" fill="#1c2742" stroke="#b9a6ff" stroke-width="3"/>
+<text x="400.0" y="163.7" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#b9a6ff" text-anchor="middle">②ビットに</text>
+<text x="400.0" y="192.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="middle">×24ビット</text>
+<text x="400.0" y="220.9" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="middle">＝49,766,400</text>
+<rect x="550" y="110" width="230" height="150" rx="10" fill="#1c2742" stroke="#8fe3b0" stroke-width="3"/>
+<text x="665.0" y="163.7" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#8fe3b0" text-anchor="middle">③バイトに</text>
+<text x="665.0" y="192.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="middle">÷8</text>
+<text x="665.0" y="220.9" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="middle">＝6,220,800</text>
+<line x1="250.0" y1="185.0" x2="271.0" y2="185.0" stroke="#7cc4ff" stroke-width="3" stroke-linecap="round"/>
+<polygon points="285.0,185.0 271.0,192.7 271.0,177.3" fill="#7cc4ff"/>
+<line x1="515.0" y1="185.0" x2="536.0" y2="185.0" stroke="#7cc4ff" stroke-width="3" stroke-linecap="round"/>
+<polygon points="550.0,185.0 536.0,192.7 536.0,177.3" fill="#7cc4ff"/>
+<text x="400.0" y="320.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="24" fill="#ffe08a" text-anchor="middle" font-weight="bold">約6.2MB（1MB＝100万バイト）</text>
+<text x="400.0" y="368.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="20" fill="#9fb0c8" text-anchor="middle">24ビット＝RGB各8ビット</text>
+<text x="400.0" y="420.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#ff8fa3" text-anchor="middle">÷8を忘れる選択肢に注意</text>
+</svg>

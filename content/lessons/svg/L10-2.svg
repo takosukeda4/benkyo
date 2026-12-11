@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+<rect x="0" y="0" width="800" height="450" fill="#111a2e"/>
+<text x="400.0" y="46.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="28" fill="#ffe08a" text-anchor="middle" font-weight="bold">ホットスタンバイの切り替え</text>
+<rect x="40" y="180" width="120" height="70" rx="10" fill="#1c2742" stroke="#9fb0c8" stroke-width="3"/>
+<text x="100.0" y="222.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="middle">利用者</text>
+<rect x="330" y="90" width="180" height="80" rx="10" fill="#1c2742" stroke="#ff8fa3" stroke-width="3"/>
+<text x="420.0" y="137.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="middle">稼働系</text>
+<rect x="330" y="290" width="180" height="80" rx="10" fill="#1c2742" stroke="#8fe3b0" stroke-width="3"/>
+<text x="420.0" y="337.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="middle">待機系</text>
+<line x1="160.0" y1="195.0" x2="316.7" y2="144.3" stroke="#7cc4ff" stroke-width="3" stroke-linecap="round"/>
+<polygon points="330.0,140.0 319.0,151.6 314.3,137.0" fill="#7cc4ff"/>
+<line x1="160.0" y1="235.0" x2="317.5" y2="313.7" stroke="#8fe3b0" stroke-width="3" stroke-linecap="round"/>
+<polygon points="330.0,320.0 314.0,320.6 320.9,306.9" fill="#8fe3b0"/>
+<line x1="420.0" y1="170.0" x2="420.0" y2="290.0" stroke="#9fb0c8" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 6"/>
+<text x="432.0" y="238.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="20" fill="#9fb0c8" text-anchor="start">常に起動して同期</text>
+<text x="530.0" y="120.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="start">①ふだんは稼働系</text>
+<text x="530.0" y="155.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#ff8fa3" text-anchor="start">②障害で止まる</text>
+<text x="530.0" y="338.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#8fe3b0" text-anchor="start">③待機系が引き継ぐ</text>
+<text x="530.0" y="372.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="20" fill="#8fe3b0" text-anchor="start">（フェールオーバ）</text>
+<text x="400.0" y="425.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="20" fill="#9fb0c8" text-anchor="middle">コールドは待機系の起動から始めるので遅い</text>
+</svg>

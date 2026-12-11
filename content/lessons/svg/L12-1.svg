@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+<rect x="0" y="0" width="800" height="450" fill="#111a2e"/>
+<text x="400.0" y="46.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="28" fill="#ffe08a" text-anchor="middle" font-weight="bold">仮想アドレスを実アドレスへ</text>
+<rect x="30" y="170" width="170" height="90" rx="10" fill="#1c2742" stroke="#9fb0c8" stroke-width="3"/>
+<text x="115.0" y="208.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="middle">プログラム</text>
+<text x="115.0" y="235.9" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="20" fill="#9fb0c8" text-anchor="middle">仮想アドレス</text>
+<line x1="200.0" y1="215.0" x2="256.0" y2="215.0" stroke="#7cc4ff" stroke-width="3" stroke-linecap="round"/>
+<polygon points="270.0,215.0 256.0,222.7 256.0,207.3" fill="#7cc4ff"/>
+<text x="235.0" y="200.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#7cc4ff" text-anchor="middle">①</text>
+<rect x="270" y="150" width="220" height="130" rx="10" fill="#1c2742" stroke="#7cc4ff" stroke-width="3"/>
+<text x="380.0" y="208.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="middle">ページ表</text>
+<text x="380.0" y="235.9" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="20" fill="#9fb0c8" text-anchor="middle">MMUが変換</text>
+<line x1="490.0" y1="185.0" x2="558.1" y2="142.4" stroke="#8fe3b0" stroke-width="3" stroke-linecap="round"/>
+<polygon points="570.0,135.0 562.2,148.9 554.0,135.9" fill="#8fe3b0"/>
+<text x="515.0" y="140.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#8fe3b0" text-anchor="middle">②</text>
+<rect x="570" y="90" width="200" height="90" rx="10" fill="#1c2742" stroke="#8fe3b0" stroke-width="3"/>
+<text x="670.0" y="128.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="middle">主記憶</text>
+<text x="670.0" y="155.9" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="20" fill="#8fe3b0" text-anchor="middle">ページあり</text>
+<line x1="490.0" y1="245.0" x2="559.5" y2="305.8" stroke="#ff8fa3" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 6"/>
+<polygon points="570.0,315.0 554.4,311.6 564.5,300.0" fill="#ff8fa3"/>
+<text x="505.0" y="300.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#ff8fa3" text-anchor="middle">③</text>
+<rect x="570" y="270" width="200" height="90" rx="10" fill="#1c2742" stroke="#ff8fa3" stroke-width="3"/>
+<text x="670.0" y="308.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="middle">補助記憶</text>
+<text x="670.0" y="335.9" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="20" fill="#ff8fa3" text-anchor="middle">ページなし</text>
+<text x="60.0" y="388.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="20" fill="#7cc4ff" text-anchor="start">①ページ表で置き場所を調べる</text>
+<text x="60.0" y="414.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="20" fill="#8fe3b0" text-anchor="start">②主記憶にあれば、そのまま読む</text>
+<text x="60.0" y="440.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="20" fill="#ff8fa3" text-anchor="start">③無ければ補助記憶から読み込む</text>
+</svg>

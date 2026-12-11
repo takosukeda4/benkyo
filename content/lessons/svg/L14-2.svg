@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+<rect x="0" y="0" width="800" height="450" fill="#111a2e"/>
+<text x="400.0" y="46.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="28" fill="#ffe08a" text-anchor="middle" font-weight="bold">標本化→量子化→符号化</text>
+<line x1="80.0" y1="315.0" x2="500.0" y2="315.0" stroke="#9fb0c8" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 6"/>
+<text x="60.0" y="322.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="18" fill="#9fb0c8" text-anchor="end">0</text>
+<line x1="80.0" y1="265.0" x2="500.0" y2="265.0" stroke="#9fb0c8" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 6"/>
+<text x="60.0" y="272.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="18" fill="#9fb0c8" text-anchor="end">1</text>
+<line x1="80.0" y1="215.0" x2="500.0" y2="215.0" stroke="#9fb0c8" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 6"/>
+<text x="60.0" y="222.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="18" fill="#9fb0c8" text-anchor="end">2</text>
+<line x1="80.0" y1="165.0" x2="500.0" y2="165.0" stroke="#9fb0c8" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 6"/>
+<text x="60.0" y="172.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="18" fill="#9fb0c8" text-anchor="end">3</text>
+<line x1="80.0" y1="115.0" x2="500.0" y2="115.0" stroke="#9fb0c8" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 6"/>
+<text x="60.0" y="122.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="18" fill="#9fb0c8" text-anchor="end">4</text>
+<polyline points="80.0,215.0 85.0,207.5 90.0,200.1 95.0,192.7 100.0,185.5 105.0,178.5 110.0,171.6 115.0,165.0 120.0,158.7 125.0,152.7 130.0,147.0 135.0,141.7 140.0,136.8 145.0,132.4 150.0,128.4 155.0,124.9 160.0,121.9 165.0,119.4 170.0,117.5 175.0,116.1 180.0,115.3 185.0,115.0 190.0,115.3 195.0,116.1 200.0,117.5 205.0,119.4 210.0,121.9 215.0,124.9 220.0,128.4 225.0,132.4 230.0,136.8 235.0,141.7 240.0,147.0 245.0,152.7 250.0,158.7 255.0,165.0 260.0,171.6 265.0,178.5 270.0,185.5 275.0,192.7 280.0,200.1 285.0,207.5 290.0,215.0 295.0,222.5 300.0,229.9 305.0,237.3 310.0,244.5 315.0,251.5 320.0,258.4 325.0,265.0 330.0,271.3 335.0,277.3 340.0,283.0 345.0,288.3 350.0,293.2 355.0,297.6 360.0,301.6 365.0,305.1 370.0,308.1 375.0,310.6 380.0,312.5 385.0,313.9 390.0,314.7 395.0,315.0 400.0,314.7 405.0,313.9 410.0,312.5 415.0,310.6 420.0,308.1 425.0,305.1 430.0,301.6 435.0,297.6 440.0,293.2 445.0,288.3 450.0,283.0 455.0,277.3 460.0,271.3 465.0,265.0 470.0,258.4 475.0,251.5 480.0,244.5 485.0,237.3 490.0,229.9 495.0,222.5 500.0,215.0" fill="none" stroke="#7cc4ff" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="80.0" cy="215" r="7" fill="#ffe08a"/>
+<line x1="132.5" y1="215.0" x2="132.5" y2="165.0" stroke="#ffe08a" stroke-width="3" stroke-linecap="round"/>
+<circle cx="132.5" cy="165" r="7" fill="#ffe08a"/>
+<line x1="185.0" y1="215.0" x2="185.0" y2="115.0" stroke="#ffe08a" stroke-width="3" stroke-linecap="round"/>
+<circle cx="185.0" cy="115" r="7" fill="#ffe08a"/>
+<line x1="237.5" y1="215.0" x2="237.5" y2="165.0" stroke="#ffe08a" stroke-width="3" stroke-linecap="round"/>
+<circle cx="237.5" cy="165" r="7" fill="#ffe08a"/>
+<circle cx="290.0" cy="215" r="7" fill="#ffe08a"/>
+<line x1="342.5" y1="215.0" x2="342.5" y2="265.0" stroke="#ffe08a" stroke-width="3" stroke-linecap="round"/>
+<circle cx="342.5" cy="265" r="7" fill="#ffe08a"/>
+<line x1="395.0" y1="215.0" x2="395.0" y2="315.0" stroke="#ffe08a" stroke-width="3" stroke-linecap="round"/>
+<circle cx="395.0" cy="315" r="7" fill="#ffe08a"/>
+<line x1="447.5" y1="215.0" x2="447.5" y2="265.0" stroke="#ffe08a" stroke-width="3" stroke-linecap="round"/>
+<circle cx="447.5" cy="265" r="7" fill="#ffe08a"/>
+<circle cx="500.0" cy="215" r="7" fill="#ffe08a"/>
+<rect x="530" y="90" width="250" height="80" rx="10" fill="#1c2742" stroke="#7cc4ff" stroke-width="3"/>
+<text x="655.0" y="123.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#7cc4ff" text-anchor="middle">①標本化</text>
+<text x="655.0" y="151.6" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="middle">一定間隔で測る</text>
+<rect x="530" y="190" width="250" height="80" rx="10" fill="#1c2742" stroke="#ffe08a" stroke-width="3"/>
+<text x="655.0" y="223.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#ffe08a" text-anchor="middle">②量子化</text>
+<text x="655.0" y="251.6" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="middle">段階の値に丸める</text>
+<rect x="530" y="290" width="250" height="80" rx="10" fill="#1c2742" stroke="#8fe3b0" stroke-width="3"/>
+<text x="655.0" y="323.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#8fe3b0" text-anchor="middle">③符号化</text>
+<text x="655.0" y="351.6" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="middle">2進数にする</text>
+<text x="290.0" y="385.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#ffe08a" text-anchor="middle">値：2,3,4,3,2,1,0,1,2</text>
+<text x="290.0" y="425.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#8fe3b0" text-anchor="middle">符号：010 011 100 …</text>
+<text x="655.0" y="402.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#9fb0c8" text-anchor="middle">標本化定理</text>
+<text x="655.0" y="430.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#9fb0c8" text-anchor="middle">最高周波数の2倍以上</text>
+</svg>

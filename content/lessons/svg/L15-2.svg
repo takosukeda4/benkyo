@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+<rect x="0" y="0" width="800" height="450" fill="#111a2e"/>
+<text x="400.0" y="46.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="28" fill="#ffe08a" text-anchor="middle" font-weight="bold">第2正規形：部分関数従属を分ける</text>
+<rect x="31" y="70" width="118" height="44" rx="10" fill="#1c2742" stroke="#ffe08a" stroke-width="3"/>
+<text x="90.0" y="98.6" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="20" fill="#ffe08a" text-anchor="middle">受注番号</text>
+<rect x="155" y="70" width="118" height="44" rx="10" fill="#1c2742" stroke="#ffe08a" stroke-width="3"/>
+<text x="214.0" y="98.6" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="20" fill="#ffe08a" text-anchor="middle">商品番号</text>
+<rect x="279" y="70" width="118" height="44" rx="10" fill="#1c2742" stroke="#9fb0c8" stroke-width="3"/>
+<text x="338.0" y="98.6" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="20" fill="#eef2f8" text-anchor="middle">数量</text>
+<rect x="403" y="70" width="118" height="44" rx="10" fill="#1c2742" stroke="#9fb0c8" stroke-width="3"/>
+<text x="462.0" y="98.6" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="20" fill="#eef2f8" text-anchor="middle">商品名</text>
+<rect x="527" y="70" width="118" height="44" rx="10" fill="#1c2742" stroke="#9fb0c8" stroke-width="3"/>
+<text x="586.0" y="98.6" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="20" fill="#eef2f8" text-anchor="middle">顧客番号</text>
+<rect x="651" y="70" width="118" height="44" rx="10" fill="#1c2742" stroke="#9fb0c8" stroke-width="3"/>
+<text x="710.0" y="98.6" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="20" fill="#eef2f8" text-anchor="middle">顧客名</text>
+<line x1="650.0" y1="122.0" x2="650.0" y2="154.0" stroke="#7cc4ff" stroke-width="3" stroke-linecap="round"/>
+<polygon points="650.0,168.0 642.3,154.0 657.7,154.0" fill="#7cc4ff"/>
+<text x="700.0" y="150.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="20" fill="#7cc4ff" text-anchor="middle">分ける</text>
+<text x="20.0" y="213.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="start">受注明細</text>
+<rect x="150" y="180" width="120" height="50" rx="10" fill="#1c2742" stroke="#ffe08a" stroke-width="3"/>
+<text x="210.0" y="212.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#ffe08a" text-anchor="middle">受注番号</text>
+<rect x="278" y="180" width="120" height="50" rx="10" fill="#1c2742" stroke="#ffe08a" stroke-width="3"/>
+<text x="338.0" y="212.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#ffe08a" text-anchor="middle">商品番号</text>
+<rect x="406" y="180" width="120" height="50" rx="10" fill="#1c2742" stroke="#9fb0c8" stroke-width="3"/>
+<text x="466.0" y="212.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="middle">数量</text>
+<text x="560.0" y="212.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="18" fill="#9fb0c8" text-anchor="start">2つで数量が決まる</text>
+<text x="20.0" y="293.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="start">商品</text>
+<rect x="150" y="260" width="120" height="50" rx="10" fill="#1c2742" stroke="#ffe08a" stroke-width="3"/>
+<text x="210.0" y="292.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#ffe08a" text-anchor="middle">商品番号</text>
+<rect x="278" y="260" width="120" height="50" rx="10" fill="#1c2742" stroke="#9fb0c8" stroke-width="3"/>
+<text x="338.0" y="292.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="middle">商品名</text>
+<text x="420.0" y="292.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="18" fill="#9fb0c8" text-anchor="start">商品番号だけで決まる</text>
+<text x="20.0" y="373.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="start">受注</text>
+<rect x="150" y="340" width="120" height="50" rx="10" fill="#1c2742" stroke="#ffe08a" stroke-width="3"/>
+<text x="210.0" y="372.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#ffe08a" text-anchor="middle">受注番号</text>
+<rect x="278" y="340" width="120" height="50" rx="10" fill="#1c2742" stroke="#9fb0c8" stroke-width="3"/>
+<text x="338.0" y="372.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="middle">顧客番号</text>
+<rect x="406" y="340" width="120" height="50" rx="10" fill="#1c2742" stroke="#9fb0c8" stroke-width="3"/>
+<text x="466.0" y="372.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="middle">顧客名</text>
+<text x="560.0" y="372.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="18" fill="#ff8fa3" text-anchor="start">推移が残る</text>
+<text x="400.0" y="432.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="20" fill="#eef2f8" text-anchor="middle">残った推移は第3正規形で分ける</text>
+</svg>

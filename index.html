@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>星の書斎</title>
+<meta name="description" content="応用情報技術者試験のための、夜の書斎の勉強アプリ">
+<meta name="theme-color" content="#111a2e">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="星の書斎">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="app/icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="app/icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="app/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Maru+Gothic:wght@500;700&display=swap">
+<link rel="stylesheet" href="app/style.css">
+</head>
+<body>
+<a class="skip" href="#view">本文へ</a>
+<nav class="nav" aria-label="画面">
+  <div class="brand" aria-hidden="true"><img src="app/icons/icon.svg" alt="" width="36" height="36"><span>星の書斎</span></div>
+  <a href="#/today" data-tab="today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>今日</span></a>
+  <a href="#/sky" data-tab="sky"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 4.3 4.6.4-3.5 3 1.1 4.6L12 12.9l-4.1 2.4L9 10.7 5.5 7.7l4.6-.4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="5" cy="19" r="1.2" fill="currentColor"/><circle cx="19" cy="18" r="1.2" fill="currentColor"/><path d="M5 19l6-1.5 8 .5" stroke="currentColor" stroke-width="1" opacity=".6" fill="none"/></svg><span>星図</span></a>
+  <a href="#/log" data-tab="log"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 10h16M9 3v4M15 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>記録</span></a>
+  <a href="#/b" data-tab="b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l3 3v15H6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 11h6M9 15h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>科目B</span></a>
+  <a href="#/settings" data-tab="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>設定</span></a>
+</nav>
+<main id="view" class="view" tabindex="-1"><p class="loading">星の書斎をひらいています…</p></main>
+<noscript><p class="loading">このアプリは JavaScript を使います。</p></noscript>
+<script type="module" src="app/main.js"></script>
+</body>
+</html>

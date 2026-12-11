@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+<rect x="0" y="0" width="800" height="450" fill="#111a2e"/>
+<text x="400.0" y="46.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="28" fill="#ffe08a" text-anchor="middle" font-weight="bold">どこまで事業者に任せるか</text>
+<text x="270.0" y="102.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="26" fill="#ffe08a" text-anchor="middle" font-weight="bold">IaaS</text>
+<text x="460.0" y="102.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="26" fill="#ffe08a" text-anchor="middle" font-weight="bold">PaaS</text>
+<text x="650.0" y="102.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="26" fill="#ffe08a" text-anchor="middle" font-weight="bold">SaaS</text>
+<text x="24.0" y="153.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="start">アプリ</text>
+<rect x="185" y="120" width="170" height="50" rx="10" fill="#1c2742" stroke="#7cc4ff" stroke-width="3"/>
+<text x="270.0" y="152.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#7cc4ff" text-anchor="middle">利用者</text>
+<rect x="375" y="120" width="170" height="50" rx="10" fill="#1c2742" stroke="#7cc4ff" stroke-width="3"/>
+<text x="460.0" y="152.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#7cc4ff" text-anchor="middle">利用者</text>
+<rect x="565" y="120" width="170" height="50" rx="10" fill="#1c2742" stroke="#9fb0c8" stroke-width="3"/>
+<text x="650.0" y="152.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#9fb0c8" text-anchor="middle">事業者</text>
+<text x="24.0" y="213.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="start">ミドルウェア</text>
+<rect x="185" y="180" width="170" height="50" rx="10" fill="#1c2742" stroke="#7cc4ff" stroke-width="3"/>
+<text x="270.0" y="212.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#7cc4ff" text-anchor="middle">利用者</text>
+<rect x="375" y="180" width="170" height="50" rx="10" fill="#1c2742" stroke="#9fb0c8" stroke-width="3"/>
+<text x="460.0" y="212.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#9fb0c8" text-anchor="middle">事業者</text>
+<rect x="565" y="180" width="170" height="50" rx="10" fill="#1c2742" stroke="#9fb0c8" stroke-width="3"/>
+<text x="650.0" y="212.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#9fb0c8" text-anchor="middle">事業者</text>
+<text x="24.0" y="273.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="start">OS</text>
+<rect x="185" y="240" width="170" height="50" rx="10" fill="#1c2742" stroke="#7cc4ff" stroke-width="3"/>
+<text x="270.0" y="272.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#7cc4ff" text-anchor="middle">利用者</text>
+<rect x="375" y="240" width="170" height="50" rx="10" fill="#1c2742" stroke="#9fb0c8" stroke-width="3"/>
+<text x="460.0" y="272.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#9fb0c8" text-anchor="middle">事業者</text>
+<rect x="565" y="240" width="170" height="50" rx="10" fill="#1c2742" stroke="#9fb0c8" stroke-width="3"/>
+<text x="650.0" y="272.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#9fb0c8" text-anchor="middle">事業者</text>
+<text x="24.0" y="333.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="start">ハードウェア</text>
+<rect x="185" y="300" width="170" height="50" rx="10" fill="#1c2742" stroke="#9fb0c8" stroke-width="3"/>
+<text x="270.0" y="332.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#9fb0c8" text-anchor="middle">事業者</text>
+<rect x="375" y="300" width="170" height="50" rx="10" fill="#1c2742" stroke="#9fb0c8" stroke-width="3"/>
+<text x="460.0" y="332.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#9fb0c8" text-anchor="middle">事業者</text>
+<rect x="565" y="300" width="170" height="50" rx="10" fill="#1c2742" stroke="#9fb0c8" stroke-width="3"/>
+<text x="650.0" y="332.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#9fb0c8" text-anchor="middle">事業者</text>
+<text x="400.0" y="410.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="middle">SaaSは使うだけ（例：Webメール）</text>
+</svg>

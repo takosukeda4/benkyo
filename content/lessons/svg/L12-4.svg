@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+<rect x="0" y="0" width="800" height="450" fill="#111a2e"/>
+<text x="400.0" y="46.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="28" fill="#ffe08a" text-anchor="middle" font-weight="bold">LRU：最も長く使っていないページを出す</text>
+<text x="30.0" y="110.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="start">参照</text>
+<text x="30.0" y="160.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="start">枠1</text>
+<text x="30.0" y="210.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="start">枠2</text>
+<text x="30.0" y="260.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="start">枠3</text>
+<text x="30.0" y="310.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="start">追い出し</text>
+<text x="30.0" y="360.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="start">フォールト</text>
+<rect x="170" y="80" width="86" height="44" rx="10" fill="#1c2742" stroke="#7cc4ff" stroke-width="3"/>
+<text x="213.0" y="109.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#7cc4ff" text-anchor="middle" font-weight="bold">1</text>
+<rect x="170" y="130" width="86" height="44" rx="10" fill="#1c2742" stroke="#ffe08a" stroke-width="3"/>
+<text x="213.0" y="159.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#ffe08a" text-anchor="middle">1</text>
+<rect x="170" y="180" width="86" height="44" rx="10" fill="#1c2742" stroke="#9fb0c8" stroke-width="3"/>
+<rect x="170" y="230" width="86" height="44" rx="10" fill="#1c2742" stroke="#9fb0c8" stroke-width="3"/>
+<rect x="170" y="280" width="86" height="44" rx="10" fill="#1c2742" stroke="#9fb0c8" stroke-width="3"/>
+<rect x="170" y="330" width="86" height="44" rx="10" fill="#1c2742" stroke="#ff8fa3" stroke-width="3"/>
+<text x="213.0" y="359.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#ff8fa3" text-anchor="middle">発生</text>
+<rect x="260" y="80" width="86" height="44" rx="10" fill="#1c2742" stroke="#7cc4ff" stroke-width="3"/>
+<text x="303.0" y="109.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#7cc4ff" text-anchor="middle" font-weight="bold">2</text>
+<rect x="260" y="130" width="86" height="44" rx="10" fill="#1c2742" stroke="#9fb0c8" stroke-width="3"/>
+<text x="303.0" y="159.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="middle">1</text>
+<rect x="260" y="180" width="86" height="44" rx="10" fill="#1c2742" stroke="#ffe08a" stroke-width="3"/>
+<text x="303.0" y="209.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#ffe08a" text-anchor="middle">2</text>
+<rect x="260" y="230" width="86" height="44" rx="10" fill="#1c2742" stroke="#9fb0c8" stroke-width="3"/>
+<rect x="260" y="280" width="86" height="44" rx="10" fill="#1c2742" stroke="#9fb0c8" stroke-width="3"/>
+<rect x="260" y="330" width="86" height="44" rx="10" fill="#1c2742" stroke="#ff8fa3" stroke-width="3"/>
+<text x="303.0" y="359.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#ff8fa3" text-anchor="middle">発生</text>
+<rect x="350" y="80" width="86" height="44" rx="10" fill="#1c2742" stroke="#7cc4ff" stroke-width="3"/>
+<text x="393.0" y="109.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#7cc4ff" text-anchor="middle" font-weight="bold">3</text>
+<rect x="350" y="130" width="86" height="44" rx="10" fill="#1c2742" stroke="#9fb0c8" stroke-width="3"/>
+<text x="393.0" y="159.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="middle">1</text>
+<rect x="350" y="180" width="86" height="44" rx="10" fill="#1c2742" stroke="#9fb0c8" stroke-width="3"/>
+<text x="393.0" y="209.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="middle">2</text>
+<rect x="350" y="230" width="86" height="44" rx="10" fill="#1c2742" stroke="#ffe08a" stroke-width="3"/>
+<text x="393.0" y="259.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#ffe08a" text-anchor="middle">3</text>
+<rect x="350" y="280" width="86" height="44" rx="10" fill="#1c2742" stroke="#9fb0c8" stroke-width="3"/>
+<rect x="350" y="330" width="86" height="44" rx="10" fill="#1c2742" stroke="#ff8fa3" stroke-width="3"/>
+<text x="393.0" y="359.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#ff8fa3" text-anchor="middle">発生</text>
+<rect x="440" y="80" width="86" height="44" rx="10" fill="#1c2742" stroke="#7cc4ff" stroke-width="3"/>
+<text x="483.0" y="109.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#7cc4ff" text-anchor="middle" font-weight="bold">1</text>
+<rect x="440" y="130" width="86" height="44" rx="10" fill="#1c2742" stroke="#9fb0c8" stroke-width="3"/>
+<text x="483.0" y="159.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="middle">1</text>
+<rect x="440" y="180" width="86" height="44" rx="10" fill="#1c2742" stroke="#9fb0c8" stroke-width="3"/>
+<text x="483.0" y="209.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="middle">2</text>
+<rect x="440" y="230" width="86" height="44" rx="10" fill="#1c2742" stroke="#9fb0c8" stroke-width="3"/>
+<text x="483.0" y="259.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="middle">3</text>
+<rect x="440" y="280" width="86" height="44" rx="10" fill="#1c2742" stroke="#9fb0c8" stroke-width="3"/>
+<rect x="440" y="330" width="86" height="44" rx="10" fill="#1c2742" stroke="#8fe3b0" stroke-width="3"/>
+<text x="483.0" y="359.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#8fe3b0" text-anchor="middle">ヒット</text>
+<rect x="530" y="80" width="86" height="44" rx="10" fill="#1c2742" stroke="#7cc4ff" stroke-width="3"/>
+<text x="573.0" y="109.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#7cc4ff" text-anchor="middle" font-weight="bold">4</text>
+<rect x="530" y="130" width="86" height="44" rx="10" fill="#1c2742" stroke="#9fb0c8" stroke-width="3"/>
+<text x="573.0" y="159.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="middle">1</text>
+<rect x="530" y="180" width="86" height="44" rx="10" fill="#1c2742" stroke="#ffe08a" stroke-width="3"/>
+<text x="573.0" y="209.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#ffe08a" text-anchor="middle">4</text>
+<rect x="530" y="230" width="86" height="44" rx="10" fill="#1c2742" stroke="#9fb0c8" stroke-width="3"/>
+<text x="573.0" y="259.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="middle">3</text>
+<rect x="530" y="280" width="86" height="44" rx="10" fill="#1c2742" stroke="#9fb0c8" stroke-width="3"/>
+<text x="573.0" y="309.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#ff8fa3" text-anchor="middle">2</text>
+<rect x="530" y="330" width="86" height="44" rx="10" fill="#1c2742" stroke="#ff8fa3" stroke-width="3"/>
+<text x="573.0" y="359.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#ff8fa3" text-anchor="middle">発生</text>
+<rect x="620" y="80" width="86" height="44" rx="10" fill="#1c2742" stroke="#7cc4ff" stroke-width="3"/>
+<text x="663.0" y="109.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#7cc4ff" text-anchor="middle" font-weight="bold">1</text>
+<rect x="620" y="130" width="86" height="44" rx="10" fill="#1c2742" stroke="#9fb0c8" stroke-width="3"/>
+<text x="663.0" y="159.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="middle">1</text>
+<rect x="620" y="180" width="86" height="44" rx="10" fill="#1c2742" stroke="#9fb0c8" stroke-width="3"/>
+<text x="663.0" y="209.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="middle">4</text>
+<rect x="620" y="230" width="86" height="44" rx="10" fill="#1c2742" stroke="#9fb0c8" stroke-width="3"/>
+<text x="663.0" y="259.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#eef2f8" text-anchor="middle">3</text>
+<rect x="620" y="280" width="86" height="44" rx="10" fill="#1c2742" stroke="#9fb0c8" stroke-width="3"/>
+<rect x="620" y="330" width="86" height="44" rx="10" fill="#1c2742" stroke="#8fe3b0" stroke-width="3"/>
+<text x="663.0" y="359.3" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#8fe3b0" text-anchor="middle">ヒット</text>
+<text x="750.0" y="360.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="22" fill="#ffe08a" text-anchor="middle" font-weight="bold">計4回</text>
+<text x="400.0" y="420.0" font-family="BIZ UDPGothic, 'Noto Sans JP', sans-serif" font-size="20" fill="#eef2f8" text-anchor="middle">4のとき、最後の利用が一番古い2を出す</text>
+</svg>
