@@ -99,14 +99,14 @@ function extra(cat = null) {
   startQuiz({ list, title: '練習', onDone: (r) => interlude(r) });
 }
 
-// 今日のメニューに入る問の声（つむぎの録音）を、空いた時間に取っておく
+// 今日のメニューに入る問とレッスンの声（つむぎの録音）を、空いた時間に取っておく
 function warmToday() {
   try {
     const d = today();
     const m = menu(d);
     const tiredN = st.settings.tiredQ || 3;
     const ids = [...m.due, ...m.cands.slice(0, Math.max(m.nNew, tiredN))];
-    warmVoice([...new Set(ids)].map((id) => D.items.get(id)));
+    warmVoice([...new Set(ids)].map((id) => D.items.get(id)), m.les);
   } catch { /* */ }
 }
 

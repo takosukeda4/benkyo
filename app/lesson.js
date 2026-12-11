@@ -5,6 +5,7 @@ import { st, save, markDay } from './store.js';
 import { esc, br, KANA, today, reduceMotion } from './util.js';
 import { canSpeak, speakParts, stop } from './speech.js';
 import { openVideo, buildLessonScript, videoBtn } from './video.js';
+import { peekLessonVoice, lessonVoiceFor, prepLessonVoice, sayLines, unlockAudio, useRec } from './voice.js';
 
 // lesson が無いとき（準備中）は syllabus の見出しと覚えることで 1 枚だけ作る
 function fallback(id) {
@@ -13,8 +14,14 @@ function fallback(id) {
 }
 
 export async function openLesson(id, { onDone, listen = false } = {}) {
+  if (listen && useRec()) unlockAudio(); // 「聞くだけ」のタップの中で（iOS）
+  prepLessonVoice(); // 声のデータ（つむぎの録音）を先に読み始める
   view('<p class="loading">レッスンを開いています…</p>', { cls: 'lesson' });
   const L = (await loadLesson(id)) || fallback(id);
+  // 声のデータ：すぐ分かればそれ、まだなら少しだけ待つ（あとで届いたらそれを使う）
+  let lv = peekLessonVoice(id, L);
+  const lvP = lessonVoiceFor(id, L).then((x) => (lv = x), () => (lv = null));
+  if (lv === undefined) await Promise.race([lvP, new Promise((r) => setTimeout(r, 1500))]);
   const cards = L.cards || [];
   const checks = L.check || [];
   const total = cards.length + 1;
@@ -23,7 +30,7 @@ export async function openLesson(id, { onDone, listen = false } = {}) {
   <div class="qtop">
     <button class="iconbtn" data-act="quit" aria-label="レッスンを閉じる">${icon.close}</button>
     <div class="ltitle"><span class="mist">${esc(id)}</span> ${esc(L.title)}</div>
-    ${canSpeak ? `<button class="iconbtn speak" data-act="listen" aria-label="読み上げ">${icon.speak}</button>` : ''}
+    ${canSpeak || lv ? `<button class="iconbtn speak" data-act="listen" aria-label="読み上げ">${icon.speak}</button>` : ''}
   </div>
   ${L.goal ? `<p class="goal">${esc(L.goal)}</p>` : ''}
   ${cards.length ? videoBtn('wide') : ''}
@@ -72,9 +79,30 @@ export async function openLesson(id, { onDone, listen = false } = {}) {
   const startListen = () => {
     listenBtn?.classList.add('on');
     const from = idx >= cards.length ? 0 : idx;
+    const fin = (full) => { listenBtn?.classList.remove('on'); if (full && listen) { markDay('m', 1); } };
+    if (lv) {
+      // つむぎの録音：今のカードから、文ごとにそのカードへ送る。覚えどころは最後のカードで
+      const lines = [];
+      for (let ci = from; ci < cards.length; ci++) {
+        lv.cards[ci].forEach((x, k) => lines.push({ text: x.say, url: x.url, onStart: () => { if (idx !== ci) goCard(ci); if (k === 0) listened += 1; } }));
+      }
+      lv.keys.forEach((x) => lines.push({ text: x.say, url: x.url, onStart: () => { if (idx !== cards.length) goCard(cards.length); } }));
+      sayLines(lines, { onEnd: fin });
+      return;
+    }
     const parts = cards.slice(from).map((c, k) => ({ text: `${c.head}。${c.say || c.text}`, onStart: () => { goCard(from + k); listened += 1; } }));
     if (L.keys?.length) parts.push({ text: `覚えること。${L.keys.join('。')}`, onStart: () => goCard(cards.length) });
-    speakParts(parts, { onEnd: (full) => { listenBtn?.classList.remove('on'); if (full && listen) { markDay('m', 1); } } });
+    speakParts(parts, { onEnd: fin });
+  };
+
+  // 動画：声のデータがあれば録音で。まだ読んでいるときは少しだけ待つ
+  let opening = 0;
+  const playVideo = () => {
+    const open = (x) => openVideo(buildLessonScript(L, x), { title: `${id}　${L.title}`, credit: x?.credit || '', kind: 'レッスン', onClose: () => v.querySelector('.vbtn')?.focus({ preventScroll: true }) });
+    const my = ++opening;
+    if (lv !== undefined) { open(lv); return; }
+    unlockAudio(); // タップの中で
+    Promise.race([lvP, new Promise((r) => setTimeout(() => r(null), 2500))]).then((x) => { if (my === opening && deck.isConnected) open(x || null); });
   };
 
   v.onclick = (e) => {
@@ -84,7 +112,7 @@ export async function openLesson(id, { onDone, listen = false } = {}) {
     if (a === 'quit') { stop(); if (listen && listened > 0) markDay('m', 1); onDone ? onDone({ quit: true }) : history.back(); }
     else if (a === 'prev') goCard(idx - 1);
     else if (a === 'nextc') goCard(idx + 1);
-    else if (a === 'video') { stop(); listenBtn?.classList.remove('on'); openVideo(buildLessonScript(L), { title: `${id}　${L.title}` }); }
+    else if (a === 'video') { stop(); listenBtn?.classList.remove('on'); playVideo(); }
     else if (a === 'listen') { if (b.classList.contains('on')) { stop(); b.classList.remove('on'); } else startListen(); }
     else if (b.classList.contains('ch') && !b.disabled) {
       const k = Number(b.dataset.k), i = Number(b.dataset.i);
@@ -105,6 +133,6 @@ export async function openLesson(id, { onDone, listen = false } = {}) {
     }
   };
   ui.cleanup = () => stop();
-  if (listen && canSpeak) setTimeout(startListen, 300);
+  if (listen && (canSpeak || lv)) setTimeout(startListen, 300);
 }
 

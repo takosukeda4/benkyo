@@ -67,13 +67,26 @@ export function buildScript(it, v = null) {
 }
 
 // ---------- 台本：レッスンのカード ----------
-export function buildLessonScript(L) {
-  const scenes = (L.cards || []).map((c) => ({
+// v（voice.js の peekLessonVoice）があれば、場面はカードごとのまま、字幕・声・audio はその文にする
+const KEYHEAD = () => `<p class="v-lbl">${icon.star}覚えどころ</p>`;
+export function buildLessonScript(L, v = null) {
+  const cards = L.cards || [];
+  if (v && v.cards?.length === cards.length) {
+    const scenes = cards.map((c, ci) => ({
+      label: c.head,
+      svg: c.svg || '',
+      chunks: v.cards[ci].map((x) => ({ caption: x.cap, say: x.say, audio: x.url })),
+    })).filter((s) => s.chunks.length);
+    // 1 つめは「覚えどころ！」で始まるので、見出しと二重にならないよう字幕からは外す（声はそのまま）
+    if (v.keys.length) scenes.push({ label: '覚えどころ', chunks: v.keys.map((x) => ({ head: KEYHEAD(), caption: x.cap.replace(/^覚えどころ[！!。、:：\s]*/, '') || x.cap, say: x.say, audio: x.url, key: true })) });
+    return scenes;
+  }
+  const scenes = cards.map((c) => ({
     label: c.head,
     svg: c.svg || '',
     chunks: sentences(c.text).map((s, k) => ({ caption: s, say: k === 0 ? `${c.head}。${s}` : s })),
   })).filter((s) => s.chunks.length);
-  if (L.keys?.length) scenes.push({ label: '覚えどころ', chunks: L.keys.map((k) => ({ head: `<p class="v-lbl">${icon.star}覚えどころ</p>`, caption: plain(k), say: plain(k), key: true })) });
+  if (L.keys?.length) scenes.push({ label: '覚えどころ', chunks: L.keys.map((k) => ({ head: KEYHEAD(), caption: plain(k), say: plain(k), key: true })) });
   return scenes;
 }
 
@@ -82,7 +95,7 @@ const badAudio = new Set(); // 読めなかった URL は、この起動のあ�
 
 // ---------- 再生 ----------
 // ユーザーのタップの中で呼ぶ（iOS は最初の声にタップが要る）
-export function openVideo(scenes, { title = '', onClose, credit = '' } = {}) {
+export function openVideo(scenes, { title = '', onClose, credit = '', kind = '解説' } = {}) {
   scenes = scenes.filter((s) => s.chunks?.length);
   if (!scenes.length) return null;
   stop();
@@ -99,7 +112,7 @@ export function openVideo(scenes, { title = '', onClose, credit = '' } = {}) {
   o.setAttribute('aria-label', '動画で見る');
   o.innerHTML = `
   <div class="vtop">
-    <button class="iconbtn" data-v="close" aria-label="閉じて解説にもどる">${icon.close}</button>
+    <button class="iconbtn" data-v="close" aria-label="閉じて${kind}にもどる">${icon.close}</button>
     <div class="vtitle">${esc(title)}</div>
     <button class="iconbtn" data-v="mute" aria-label="音を消す" aria-pressed="false">${icon.speak}</button>
   </div>
@@ -156,7 +169,7 @@ export function openVideo(scenes, { title = '', onClose, credit = '' } = {}) {
     if (si >= 0) { const ch = chips[si], box = ch.parentElement; box.scrollLeft = Math.max(0, ch.offsetLeft - box.clientWidth / 2 + ch.clientWidth / 2); }
     if (done) {
       shownScene = -1;
-      inner.innerHTML = `<div class="vtext v-end"><p class="v-lbl">${icon.star}おわり</p><p class="v-big">解説はここまでです。</p><div class="vend-btns"><button class="btn" data-v="again">${icon.play}もう一度</button><button class="btn primary" data-v="close">解説にもどる</button></div>${credit && flat.some(hasAudio) ? `<p class="vcredit">声：${esc(credit)}</p>` : ''}</div>`;
+      inner.innerHTML = `<div class="vtext v-end"><p class="v-lbl">${icon.star}おわり</p><p class="v-big">${kind}はここまでです。</p><div class="vend-btns"><button class="btn" data-v="again">${icon.play}もう一度</button><button class="btn primary" data-v="close">${kind}にもどる</button></div>${credit && flat.some(hasAudio) ? `<p class="vcredit">声：${esc(credit)}</p>` : ''}</div>`;
       return;
     }
     const c = flat[i], sc = scenes[si];

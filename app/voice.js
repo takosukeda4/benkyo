@@ -3,6 +3,7 @@
 // service worker は mp3 を hoshi-voice に取っておく。増えすぎたら古い問の声から消す（目安 100 MB）。
 import { st, local } from './store.js';
 import { speakParts, stop, curToken, sharedAudio } from './speech.js';
+import { loadLesson } from './data.js';
 
 const BASE = 'content/voice/';
 export const VOICE_CACHE = 'hoshi-voice';
@@ -81,6 +82,49 @@ export function clipList(v) {
   if (v.key) out.push(v.url('k'));
   return out;
 }
+
+// ---------- レッスンの声：content/voice/L.json の items[<Lxx>] = {cards:[[文,…],…], keys:[文,…]} ----------
+// 文 = 字幕も声も同じ文字列か [字幕, 声の文]。mp3 は content/voice/L/<Lxx>-c<カード>_<文>.mp3 と <Lxx>-k<覚え>.mp3
+// cards・keys の数がレッスンと合わないときや形がおかしいときは null（元の文を端末で読む）
+const LBOOK = 'L';
+const sent = (s) => {
+  if (typeof s === 'string') return str(s) ? { cap: str(s), say: str(s) } : null;
+  if (Array.isArray(s) && s.length === 2 && str(s[0]) && str(s[1])) return { cap: str(s[0]), say: str(s[1]) };
+  return null;
+};
+function pickLesson(items, id, L) {
+  if (!items || !id || !L || L.placeholder) return null;
+  const v = items[id];
+  const cards = Array.isArray(L.cards) ? L.cards : [], keys = Array.isArray(L.keys) ? L.keys : [];
+  if (!v || typeof v !== 'object' || !cards.length) return null;
+  if (!Array.isArray(v.cards) || v.cards.length !== cards.length) return null;
+  if (!Array.isArray(v.keys) || v.keys.length !== keys.length) return null;
+  const vc = v.cards.map((c) => (Array.isArray(c) && c.length ? c.map(sent) : null));
+  if (vc.some((c) => !c || c.some((x) => !x))) return null;
+  const vk = v.keys.map(sent);
+  if (vk.some((x) => !x)) return null;
+  const url = (part) => `${BASE}${LBOOK}/${id}-${part}.mp3`;
+  return {
+    cards: vc.map((c, ci) => c.map((x, k) => ({ ...x, url: url(`c${ci}_${k}`) }))),
+    keys: vk.map((x, k) => ({ ...x, url: url('k' + k) })),
+    credit: CREDIT,
+    id: `${LBOOK}/${id}`,
+  };
+}
+// すぐ分かるとき：声 / null（無い）/ undefined（まだ読んでいる）
+export function peekLessonVoice(id, L) {
+  if (!useRec()) return null;
+  if (!got.has(LBOOK)) { loadBook(LBOOK); return undefined; }
+  return pickLesson(got.get(LBOOK), id, L);
+}
+export async function lessonVoiceFor(id, L) {
+  if (!useRec()) return null;
+  return pickLesson(await loadBook(LBOOK), id, L);
+}
+// レッスンを開いたときに呼んでおく
+export const prepLessonVoice = () => { if (useRec()) loadBook(LBOOK); };
+// そのレッスンの mp3 を、鳴らす順に
+export const lessonClips = (lv) => (lv ? [...lv.cards.flat(), ...lv.keys].map((x) => x.url) : []);
 
 // ---------- mp3 → Blob の URL ----------
 const clips = new Map(); // URL → Promise<blob URL>
@@ -209,10 +253,11 @@ async function trim(keepIds = new Set()) {
   trimming = false;
 }
 
-// 今日のメニューに入る問の声を、空いた時間に取っておく（圏外でも聞けるように）
-export function warmVoice(items) {
+// 今日のメニューに入る問とレッスンの声を、空いた時間に取っておく（圏外でも聞けるように）
+// items: 問、lessons: レッスンの id（先に取る）
+export function warmVoice(items, lessons = []) {
   if (!useRec() || !navigator.serviceWorker?.controller || !navigator.onLine || navigator.connection?.saveData || !('caches' in self)) return;
-  const list = items.filter(Boolean).slice(0, 80);
+  const list = [...(lessons || []).filter(Boolean).map((lesson) => ({ lesson })), ...(items || []).filter(Boolean).slice(0, 80)];
   if (!list.length) return;
   const idle = (fn) => (window.requestIdleCallback ? requestIdleCallback(fn, { timeout: 3000 }) : setTimeout(fn, 300));
   const keep = new Set();
@@ -223,10 +268,12 @@ export function warmVoice(items) {
       c = c || await caches.open(VOICE_CACHE);
       const it = list[i++];
       if (!it) { trim(keep); return; }
-      const v = await voiceFor(it);
+      let v = null, urls = [];
+      if (it.lesson) { v = await lessonVoiceFor(it.lesson, await loadLesson(it.lesson)); urls = lessonClips(v); }
+      else { v = await voiceFor(it); urls = clipList(v); }
       if (v) {
         keep.add(v.id);
-        for (const u of clipList(v)) {
+        for (const u of urls) {
           if (await c.match(u)) continue;
           const r = await fetch(u); // service worker が hoshi-voice にしまう
           if (!r.ok) break;

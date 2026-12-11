@@ -1,5 +1,5 @@
 // 星の書斎 service worker：アプリと読んだデータを取っておき、圏外でも前に読んだ問題を解けるようにする
-const VER = 'v7';
+const VER = 'v8';
 const SHELL = `hoshi-shell-${VER}`;
 const DATA = 'hoshi-data';
 const FONTS = 'hoshi-fonts';
